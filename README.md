@@ -49,7 +49,7 @@ Anything the engine does not recognise is removed, not passed through.
 You need Python 3.11 or newer and [Poetry](https://python-poetry.org/).
 
 ```bash
-git clone https://github.com/ishanema1/privacy-engine-oss.git
+git clone https://github.com/masked-mango/privacy-engine-oss.git
 cd privacy-engine-oss
 poetry install
 ```
