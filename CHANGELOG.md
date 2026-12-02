@@ -10,6 +10,7 @@ First open-source release, under Apache-2.0.
 - Disclosure-risk checks, a release gate and a run manifest.
 - CLI, HTTP API, read-only dashboard and Docker image.
 - Example packs: insurance, HR, healthcare, Indian customer data.
+- Dependencies updated for known vulnerabilities; the Docker image ships without pip.
 
 Known limits are listed in the [README](README.md#what-it-does-not-do) and
 [security considerations](README.md#security-considerations).

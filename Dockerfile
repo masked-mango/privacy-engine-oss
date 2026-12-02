@@ -67,6 +67,9 @@ WORKDIR /app
 # root-package install behaviour.
 COPY pyproject.toml poetry.lock ./
 RUN poetry install --only main --no-root
+# The running service never installs packages, and pip carries its own old
+# copy of setuptools that the image scan reports. Leave it out of the venv.
+RUN /app/.venv/bin/python -m pip uninstall --yes pip
 
 
 FROM python:3.12.7-slim AS runtime
@@ -155,6 +158,8 @@ FROM runtime AS verify
 # passing this stage's checks is evidence about the image that actually
 # ships, not a derived one that merely resembles it.
 USER root
-RUN /app/.venv/bin/pip install --no-cache-dir pytest pytest-cov hypothesis
+# pip was removed from the runtime venv; restore it for this test-only stage.
+RUN /app/.venv/bin/python -m ensurepip \
+    && /app/.venv/bin/python -m pip install --no-cache-dir pytest pytest-cov hypothesis
 COPY tests/ ./tests/
 USER privacy

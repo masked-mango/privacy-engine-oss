@@ -13,24 +13,22 @@ packages under their own licenses.
 | annotated-types | 0.8.0 | MIT |
 | anyio | 4.14.2 | MIT |
 | attrs | 26.1.0 | MIT |
-| blinker | 1.9.0 | MIT License |
 | blis | 1.3.3 | BSD License |
 | catalogue | 2.0.10 | MIT License |
-| certifi | 2026.7.22 | Mozilla Public License 2.0 (MPL 2.0) |
+| certifi | 2026.11.20 | Mozilla Public License 2.0 (MPL 2.0) |
 | cffi | 2.1.1 | MIT-0 |
 | charset-normalizer | 3.4.9 | MIT |
 | click | 8.4.2 | BSD-3-Clause |
 | cloudpathlib | 0.24.0 | MIT License |
 | confection | 1.3.3 | MIT License |
-| cryptography | 48.0.1 | Apache-2.0 OR BSD-3-Clause |
+| cryptography | 50.0.2 | Apache-2.0 OR BSD-3-Clause |
 | cymem | 2.0.13 | MIT License |
 | en-core-web-sm | 3.8.0 | MIT |
 | faker | 40.36.0 | MIT License |
 | fastapi | 0.141.1 | MIT |
-| filelock | 3.32.2 | MIT |
+| filelock | 4.3.2 | MIT |
 | h11 | 0.16.0 | MIT License |
 | httpcore | 1.0.9 | BSD-3-Clause |
-| httptools | 0.8.0 | MIT |
 | httpx | 0.28.1 | BSD License |
 | hvac | 2.4.0 | Apache Software License |
 | idna | 3.18 | BSD-3-Clause |
@@ -47,12 +45,12 @@ packages under their own licenses.
 | packaging | 26.3 | Apache-2.0 OR BSD-2-Clause |
 | pandas | 3.0.5 | BSD License |
 | phonenumbers | 9.0.36 | Apache-2.0 |
-| pillow | 12.3.0 | MIT-CMU |
+| pillow | 13.0.0 | MIT-CMU |
 | polars | 1.43.2 | MIT License |
 | polars-runtime-32 | 1.43.2 | MIT License |
 | preshed | 3.0.13 | MIT License |
-| presidio-analyzer | 2.2.364 | MIT |
-| presidio-anonymizer | 2.2.364 | MIT |
+| presidio-analyzer | 2.2.366 | MIT |
+| presidio-anonymizer | 2.2.366 | MIT |
 | prometheus-client | 0.26.0 | Apache-2.0 AND BSD-2-Clause |
 | protobuf | 7.35.1 | 3-Clause BSD License |
 | psycopg | 3.3.4 | LGPL-3.0-only |
@@ -84,16 +82,15 @@ packages under their own licenses.
 | sqlalchemy | 2.0.52 | MIT |
 | srsly | 2.5.3 | MIT License |
 | starlette | 1.6.0 | BSD-3-Clause |
-| streamlit | 1.62.0 | Apache-2.0 |
+| streamlit | 1.68.0 | Apache-2.0 |
 | structlog | 24.4.0 | MIT OR Apache-2.0 |
 | thinc | 8.3.13 | MIT License |
 | tldextract | 5.3.2 | BSD-3-Clause |
-| toml | 0.10.2 | MIT License |
 | tqdm | 4.70.0 | MPL-2.0 AND MIT |
 | typer | 0.16.1 | MIT License |
 | typing-extensions | 4.16.0 | PSF-2.0 |
 | typing-inspection | 0.4.2 | MIT |
-| urllib3 | 2.7.0 | MIT |
+| urllib3 | 2.8.0 | MIT |
 | uvicorn | 0.52.3 | BSD-3-Clause |
 | wasabi | 1.1.3 | MIT |
 | weasel | 1.0.0 | MIT License |
