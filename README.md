@@ -9,9 +9,6 @@ You describe your data in two YAML files. The engine classifies each column, tra
 it, measures the risk left in the result, and **refuses to write the output if the risk
 is too high**.
 
-> **Pseudonymised data is not anonymous.** It is still personal data under UK/EU GDPR.
-> This tool helps you reduce and measure risk. It does not make you compliant with GDPR,
-> India's DPDP Act or any other law.
 
 | I want to | Go to |
 |---|---|
