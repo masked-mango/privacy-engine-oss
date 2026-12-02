@@ -1,0 +1,82 @@
+# Faker-driven synthetic fixture generation for this pack -- PHASE_7_PLAN.md
+# section 1, docs/adr/0039. Data, not code (CLAUDE.md section 2): the
+# generator (synth/generator.py) contains no reference to any field name
+# or Faker provider listed here.
+#
+# Column set matches scripts/generate_golden_dataset.py's
+# generate_insurance_dataset() exactly, so this config's output exercises
+# the identical taxonomy/policy paths that pack's committed golden fixture
+# already proves work end to end -- a deliberate choice, not a coincidence.
+#
+# Faker output is non-personal by construction (PHASE_7_PLAN.md section 1) --
+# every value below is pure fabrication from locale rules. This file never
+# reads or references any real record.
+#
+# Run: poetry run privacy-engine generate-synthetic --domain-pack insurance \
+#        --output-path /tmp/synthetic_insurance.csv
+version: 1
+locale: en_GB
+row_count: 600
+seed: 20260819
+fields:
+  row_id:
+    provider: random_int
+    params: { min: 1, max: 999999 }
+  policy_number:
+    provider: bothify
+    params: { text: "POL-######" }
+  claim_id:
+    provider: bothify
+    params: { text: "CLM-######" }
+  first_name:
+    provider: first_name
+  last_name:
+    provider: last_name
+  Email:
+    provider: email
+  phone_number:
+    provider: phone_number
+  date_of_birth:
+    provider: date_of_birth
+    params: { minimum_age: 21, maximum_age: 76 }
+  # A bounded, explicit pool rather than fake.postcode() (which draws from
+  # thousands of real UK postcodes): mirrors scripts/generate_golden_
+  # dataset.py's own deliberate choice (8 fixed postcode areas) so
+  # suppress_rare's k=5 grouping has real group structure to work with at
+  # n=600, instead of every row landing in a group of size 1 -- an
+  # unconstrained postcode space is technically valid input but produces a
+  # degenerate all-suppressed demonstration, not an illustrative one.
+  postcode:
+    provider: random_element
+    params:
+      elements:
+        [
+          "SW1A 1AA",
+          "SW1A 2BB",
+          "EC1A 3CC",
+          "EC1A 4DD",
+          "W1A 5EE",
+          "W1A 6FF",
+          "M1 7GG",
+          "M1 8HH",
+        ]
+  gender:
+    provider: random_element
+    params: { elements: ["female", "male", "non-binary"] }
+  occupation:
+    provider: job
+  salary:
+    provider: pyfloat
+    params: { min_value: 25000, max_value: 120000, right_digits: 2 }
+  premium:
+    provider: pyfloat
+    params: { min_value: 200, max_value: 5000, right_digits: 2 }
+  adjuster_notes:
+    provider: sentence
+    params: { nb_words: 12 }
+  currency_code:
+    provider: random_element
+    params: { elements: ["GBP", "USD", "EUR"] }
+  internal_flag_x9:
+    provider: random_element
+    params: { elements: ["A", "B", "C"] }

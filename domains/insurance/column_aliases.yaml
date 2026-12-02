@@ -1,0 +1,29 @@
+# Optional. Maps a canonical column name (what taxonomy.yaml's exact-match
+# and regex rules expect, see that file) to alternate raw names this pack
+# has been reviewed and confirmed to mean the same thing when they appear
+# in a source. Matching is case-insensitive; a raw column already named
+# canonically is left untouched.
+#
+# Deliberately NOT a fuzzy/heuristic matcher: every entry here was added
+# after inspecting a real source file and confirming the semantic mapping
+# by hand (see domains/insurance/README or the run that motivated each
+# addition). A raw column not listed here is classified (or left
+# unclassified) purely on its own name, same as if this file didn't exist.
+#
+# Note on `postcode: [zipCode]`: a US ZIP code is not a UK postcode format.
+# Renaming a zipCode-named column to postcode only makes it ELIGIBLE for
+# classification as postcode_exact -- the generalise_structured_code
+# transform still validates each value against the uk_postcode format at
+# run time and quarantines anything that doesn't match (visible in the
+# manifest's quarantine counts), rather than silently mis-transforming it.
+version: 1
+domain: insurance
+aliases:
+  row_id: [id]
+  first_name: [firstName]
+  last_name: [lastName]
+  phone_number: [phoneNumber]
+  date_of_birth: [birthDate, dob]
+  policy_number: [policyNumber]
+  premium: [premiumAmount]
+  postcode: [zipCode]

@@ -1,0 +1,91 @@
+# Release: build, verify, scan, and publish the runtime image to GHCR on a
+# version tag -- deliberately NOT a rebuild of ci.yml's docker job by
+# reference. A git tag can point at any commit, not necessarily one whose
+# own CI run already passed (a tag pushed against an older commit, for
+# instance), so this workflow re-runs the identical build/verify/scan
+# sequence itself rather than trusting that the tagged commit's CI result
+# still applies. Push happens only if every step before it succeeds --
+# GitHub Actions' own fail-fast default is the gate, not a separate
+# conditional.
+#
+# NOT YET RUN FOR REAL -- no push credentials in the environment this was
+# authored in (see docs/adr/0036), so this has never actually published an
+# image. The build/verify/scan steps are the same ones ci.yml already runs
+# for every push, confirmed working locally against a real Docker engine
+# (docs/adr/0035 section 0); only the login+push steps at the end are new
+# and unverified here.
+#
+# Single-architecture (linux/amd64, matching what GitHub's ubuntu-latest
+# runners build natively and what ci.yml's own docker job already tests)
+# -- deliberately not multi-arch. A multi-arch release needs registry-level
+# manifest lists and a genuinely different build path (buildx, not plain
+# `docker build`) that this workflow does not attempt to half-build; ECS on
+# Graviton (docs/adr/0045) needs an arm64 image built and verified the same
+# way before that combination is trusted, stated here as a known gap
+# rather than silently assumed to work.
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Confirm the tag matches pyproject.toml's declared version
+        # The same "parallel lists drift" instinct CLAUDE.md section 8
+        # applies to a hand-maintained label elsewhere in this project,
+        # applied here to a release tag versus the package's own version
+        # field -- a mismatch means either the tag or the version bump was
+        # forgotten, and publishing under a misleading tag is worse than
+        # failing loudly before anything is pushed.
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PYPROJECT_VERSION="$(grep -m1 '^version = ' pyproject.toml | sed -E 's/version = "(.*)"/\1/')"
+          if [ "${TAG_VERSION}" != "${PYPROJECT_VERSION}" ]; then
+            echo "::error::tag v${TAG_VERSION} does not match pyproject.toml's version ${PYPROJECT_VERSION}"
+            exit 1
+          fi
+          echo "OK: tag matches pyproject.toml version ${PYPROJECT_VERSION}"
+
+      - name: Build runtime image
+        run: docker build --target runtime -t privacy-engine:release .
+
+      - name: Image verification (PHASE_6_PLAN.md section 6.3)
+        run: ./scripts/verify_docker_image.sh
+
+      - name: Image vulnerability scan (trivy)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: privacy-engine:release
+          severity: "CRITICAL,HIGH"
+          exit-code: "1"
+          ignore-unfixed: true
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag and push
+        # GHCR requires an all-lowercase image path; github.repository
+        # preserves whatever case the repo actually has (this repo's own
+        # name has a capital letter), so it is lowercased explicitly
+        # rather than assumed already-lowercase.
+        run: |
+          IMAGE="ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')"
+          docker tag privacy-engine:release "${IMAGE}:${GITHUB_REF_NAME}"
+          docker tag privacy-engine:release "${IMAGE}:latest"
+          docker push "${IMAGE}:${GITHUB_REF_NAME}"
+          docker push "${IMAGE}:latest"

@@ -1,0 +1,301 @@
+# Insurance domain pack. Data, not code -- see CLAUDE.md section 2.
+#
+# Rule selection is coverage-driven, not count-driven: this pack exercises
+# every match_type (exact, substring, regex), case-insensitive matching
+# (the default), cross-tier precedence (mail_substring below is a
+# deliberate looser rule that email_exact must beat), and all six
+# Category values across the golden dataset that classifies against it.
+version: 1
+domain: insurance
+rules:
+  - id: policy_number_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "policy_number"
+    case_sensitive: false
+    description: "Insurance policy number"
+
+  - id: claim_id_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "claim_id"
+    case_sensitive: false
+    description: "Claim identifier"
+
+  - id: name_fields_regex
+    category: direct_identifier
+    match_type: regex
+    pattern: "^(first_name|last_name|full_name)$"
+    case_sensitive: false
+    description: "Personal name field"
+
+  - id: email_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "email"
+    case_sensitive: false
+    description: "Email address"
+
+  - id: mail_substring
+    category: quasi_identifier
+    match_type: substring
+    pattern: "mail"
+    case_sensitive: false
+    description: >-
+      Deliberately loose substring rule that also matches "email".
+      Exists to prove exact-tier precedence: email_exact must win over
+      this rule for a field literally named "email", even though this
+      rule assigns a different category.
+
+  - id: phone_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "phone_number"
+    case_sensitive: false
+    description: "Phone number"
+
+  - id: dob_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "date_of_birth"
+    case_sensitive: false
+    description: "Date of birth"
+
+  - id: postcode_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "postcode"
+    case_sensitive: false
+    description: "UK postcode"
+
+  - id: gender_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "gender"
+    case_sensitive: false
+    description: "Gender"
+
+  - id: occupation_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "occupation"
+    case_sensitive: false
+    description: "Occupation"
+
+  - id: salary_or_premium_regex
+    category: sensitive_attribute
+    match_type: regex
+    pattern: "^(salary|premium|annual_income)$"
+    case_sensitive: false
+    description: "Financial sensitive attribute"
+
+  - id: notes_free_text_substring
+    category: free_text
+    match_type: substring
+    pattern: "notes"
+    case_sensitive: false
+    description: "Free-text notes/comments field"
+
+  - id: currency_code_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "currency_code"
+    case_sensitive: false
+    description: "ISO currency code, non-identifying"
+
+  - id: record_id_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "row_id"
+    case_sensitive: false
+    description: "Synthetic surrogate key, not a real-world identifier"
+
+  # The five rules below (address/city/insurance_type/status/ssn) route
+  # to explicit passthrough in transform_config.yaml -- a confirmed,
+  # deliberate product decision, not a gap. Classification itself is
+  # still accurate (ssn is direct_identifier, address/city are
+  # quasi_identifier) so the manifest honestly records what category of
+  # data was retained raw, even though the routed action doesn't act on
+  # that category the way it normally would.
+
+  - id: address_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "address"
+    case_sensitive: false
+    description: "Street address"
+
+  - id: city_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "city"
+    case_sensitive: false
+    description: "City"
+
+  - id: insurance_type_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "insuranceType"
+    case_sensitive: false
+    description: "Insurance product type"
+
+  - id: status_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "status"
+    case_sensitive: false
+    description: "Policy/coverage status"
+
+  - id: ssn_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "ssn"
+    case_sensitive: false
+    description: >-
+      US Social Security Number. Routed to explicit passthrough in
+      transform_config.yaml -- confirmed by the operator, not suppressed
+      by the fail-closed default and not pseudonymised like the pack's
+      other direct identifiers. Retained RAW in the output.
+
+  # Claims-shaped fields. The four below
+  # are direct identifiers by the same reasoning as first_name/last_name/
+  # phone_number above -- a named individual/organisation, or a contact
+  # number -- so they pseudonymise the same way, not suppress or
+  # passthrough.
+
+  - id: policyholder_name_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "policyholder_name"
+    case_sensitive: false
+    description: "Policyholder's full name"
+
+  - id: contact_number_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "contact_number"
+    case_sensitive: false
+    description: "Contact phone number"
+
+  - id: doctor_name_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "doctor_name"
+    case_sensitive: false
+    description: "Treating doctor's name"
+
+  - id: hospital_name_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "hospital_name"
+    case_sensitive: false
+    description: "Treating hospital's name"
+
+  - id: claim_reason_exact
+    category: free_text
+    match_type: exact
+    pattern: "claim_reason"
+    case_sensitive: false
+    description: >-
+      Free-text claim narrative. Same treatment as
+      notes_free_text_substring: suppressed entirely, no Presidio until
+      Phase 4.
+
+  # Low-risk operational/business fields -- explicit passthrough, same
+  # reasoning as insurance_type_exact/status_exact above, not a gap.
+
+  - id: claim_status_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "claim_status"
+    case_sensitive: false
+    description: "Claim processing status"
+
+  - id: policy_type_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "policy_type"
+    case_sensitive: false
+    description: "Insurance policy type"
+
+  - id: payment_method_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "payment_method"
+    case_sensitive: false
+    description: "Claim payment method"
+
+  - id: branch_code_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "branch_code"
+    case_sensitive: false
+    description: "Processing branch code"
+
+  - id: processing_days_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "processing_days"
+    case_sensitive: false
+    description: "Days taken to process the claim"
+
+  - id: currency_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "currency"
+    case_sensitive: false
+    description: >-
+      ISO currency code under a different column name than
+      currency_code_exact above -- both are non-identifying.
+
+  - id: incident_type_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "incident_type"
+    case_sensitive: false
+    description: "Category of incident (e.g. accident)"
+
+  # Explicit product decision, confirmed by the operator: retained raw
+  # rather than suppressed, same reasoning as salary_or_premium_regex
+  # above. Classification is still accurate (dates and a financial
+  # amount are quasi_identifier/sensitive_attribute) even though the
+  # routed action doesn't act on that category the way it normally
+  # would -- see transform_config.yaml for the routing.
+
+  - id: incident_date_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "date_of_incident"
+    case_sensitive: false
+    description: "Date the insured incident occurred"
+
+  - id: claim_date_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "claim_date"
+    case_sensitive: false
+    description: "Date the claim was filed"
+
+  - id: settlement_date_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "settlement_date"
+    case_sensitive: false
+    description: "Date the claim was settled"
+
+  - id: claim_amount_exact
+    category: sensitive_attribute
+    match_type: exact
+    pattern: "claim_amount"
+    case_sensitive: false
+    description: "Monetary amount claimed"
+
+  - id: is_fraudulent_exact
+    category: sensitive_attribute
+    match_type: exact
+    pattern: "is_fraudulent"
+    case_sensitive: false
+    description: >-
+      Fraud flag. Retained RAW per explicit operator decision -- this is
+      a materially sensitive attribute (an accusation of fraud against
+      the policyholder), confirmed rather than defaulted.

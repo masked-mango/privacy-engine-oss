@@ -1,0 +1,40 @@
+# Cross-domain structured-code format specs -- CLAUDE.md section 2: a UK
+# postcode, US ZIP, and Indian PIN are configurations of one general
+# truncation transform, not separate functions, and the formats themselves
+# are not insurance- or HR-specific, so they live here rather than inline
+# in a per-pack transform_config.yaml.
+#
+# Each format is declared, never inferred/sniffed from the data or the
+# column name (CLAUDE.md's structured-code guidance). Truncation levels
+# are named per format, never a raw character count or an arbitrary
+# integer index -- "90210"[:2] is "90", a meaningless fragment, where the
+# meaningful US level is ZIP3 "902".
+#
+# Verified line-for-line against TRANSFORM_COVERAGE.md's worked examples:
+#   UK   'SW1A 1AA'    district         ->  SW1A
+#   UK   'sw1a1aa'     district         ->  SW1A      (normalised first)
+#   US   '90210-1234'  zip3             ->  902
+#   IN   '400072'      sorting_district ->  400
+#   UK   'NOTAPOST'    district         ->  QUARANTINE
+structured_codes:
+  uk_postcode:
+    pattern: '^[A-Z]{1,2}[0-9][A-Z0-9]?[ ]?[0-9][A-Z]{2}$'
+    normalise: { upper: true, collapse_whitespace: true }
+    levels:
+      area: '^([A-Z]{1,2})'
+      district: '^([A-Z]{1,2}[0-9][A-Z0-9]?)'
+      sector: '^([A-Z]{1,2}[0-9][A-Z0-9]?[ ]?[0-9])'
+
+  us_zip:
+    pattern: '^[0-9]{5}(-[0-9]{4})?$'
+    normalise: { upper: false, collapse_whitespace: true }
+    levels:
+      zip3: '^([0-9]{3})'
+      zip5: '^([0-9]{5})'
+
+  in_pin:
+    pattern: '^[1-9][0-9]{5}$'
+    normalise: { upper: false, collapse_whitespace: true }
+    levels:
+      zone: '^([1-9])'
+      sorting_district: '^([1-9][0-9]{2})'

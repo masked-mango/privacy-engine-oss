@@ -1,0 +1,117 @@
+# Healthcare domain pack -- data, not code. See CLAUDE.md section 2.
+#
+# Phase 2 Step 1 (PHASE_2_PLAN.md): onboarded on the EXISTING Phase 1
+# mechanism only -- single category per field, no union_group/
+# special_category/allowlist concepts (those don't exist in the engine
+# yet). Field names match the columns of the
+# synthetic golden healthcare fixture.
+#
+# blood_type/diagnosis/medication are health data that will become
+# Category.SPECIAL_CATEGORY once Phase 2 Step 2+ introduces it -- for now
+# they classify as sensitive_attribute (the closest existing category) and
+# route to suppress_column, matching the same Art.-9-style "suppress by
+# default" posture CLAUDE.md section 9 already requires, just expressed
+# with today's category vocabulary rather than tomorrow's.
+version: 1
+domain: healthcare
+rules:
+  - id: patient_id_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "patient_id"
+    case_sensitive: false
+    description: "Patient identifier"
+
+  - id: name_fields_regex
+    category: direct_identifier
+    match_type: regex
+    pattern: "^(first_name|last_name|full_name)$"
+    case_sensitive: false
+    description: "Personal name field"
+
+  - id: email_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "email"
+    case_sensitive: false
+    description: "Email address"
+
+  - id: phone_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "phone"
+    case_sensitive: false
+    description: "Phone number"
+
+  - id: policy_number_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "policy_number"
+    case_sensitive: false
+    description: "Insurance policy number"
+
+  - id: dob_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "dob"
+    case_sensitive: false
+    description: "Date of birth"
+
+  - id: gender_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "gender"
+    case_sensitive: false
+    description: "Gender"
+
+  - id: last_visit_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "last_visit"
+    case_sensitive: false
+    description: "Date of last visit"
+
+  - id: latitude_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "latitude"
+    case_sensitive: false
+    description: "Geographic latitude"
+
+  - id: longitude_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "longitude"
+    case_sensitive: false
+    description: "Geographic longitude"
+
+  - id: blood_type_exact
+    category: sensitive_attribute
+    match_type: exact
+    pattern: "blood_type"
+    case_sensitive: false
+    description: >-
+      Health data (future special_category, see module docstring above).
+
+  - id: diagnosis_exact
+    category: sensitive_attribute
+    match_type: exact
+    pattern: "diagnosis"
+    case_sensitive: false
+    description: >-
+      Health data (future special_category, see module docstring above).
+
+  - id: medication_exact
+    category: sensitive_attribute
+    match_type: exact
+    pattern: "medication"
+    case_sensitive: false
+    description: >-
+      Health data (future special_category, see module docstring above).
+
+  - id: insurance_provider_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "insurance_provider"
+    case_sensitive: false
+    description: "Insurance provider name, non-identifying on its own"

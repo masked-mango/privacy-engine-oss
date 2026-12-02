@@ -1,0 +1,52 @@
+# HR domain pack. Data, not code -- see CLAUDE.md section 2.
+#
+# Deliberately small: this pack's job is to prove the SAME classifier
+# code handles a completely different vocabulary with zero code changes,
+# not to re-achieve full behavior coverage on its own (insurance already
+# does that). It still exercises the same pattern *types* as insurance --
+# exact-match direct identifier, exact-match quasi-identifier, regex-match
+# sensitive attribute -- under unrelated field names.
+version: 1
+domain: hr
+rules:
+  - id: employee_id_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "employee_id"
+    case_sensitive: false
+    description: "Employee identifier"
+
+  - id: dob_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "date_of_birth"
+    case_sensitive: false
+    description: >-
+      Date of birth. Same rule id and pattern as insurance's dob_exact --
+      date of birth is date of birth regardless of domain, so the same
+      taxonomy rule is reused verbatim rather than reinvented per pack.
+
+  - id: salary_regex
+    category: sensitive_attribute
+    match_type: regex
+    pattern: "^(salary|annual_salary)$"
+    case_sensitive: false
+    description: "Financial sensitive attribute"
+
+  - id: department_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "department"
+    case_sensitive: false
+    description: "Organisational unit -- quasi-identifying in small teams"
+
+  - id: notes_free_text_exact
+    category: free_text
+    match_type: exact
+    pattern: "notes"
+    case_sensitive: false
+    description: >-
+      Free-text HR notes. PHASE_4_PLAN.md section 5, decision 2: HR was
+      chosen over healthcare to exercise redact_free_text because HR
+      approves at the gate (healthcare blocks regardless of what its free
+      text would contain).

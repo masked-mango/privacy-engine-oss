@@ -1,0 +1,28 @@
+# Structured-identifier recognizers for insurance's free-text columns
+# (PHASE_4_PLAN.md section 2.3) -- registered into the Presidio
+# AnalyzerEngine alongside its NER pass, never in place of it. Formats
+# verified against scripts/generate_golden_dataset.py's synthetic
+# generator: policy_number "POL-######", claim_id "CLM-######" (six
+# digits each, zero-padding not guaranteed).
+version: 1
+domain: insurance
+recognizers:
+  - entity: POLICY_NUMBER
+    patterns:
+      - name: policy_number_format
+        regex: '\bPOL-[0-9]{6}\b'
+        score: 0.9
+    context:
+      - policy
+      - policy number
+      - policyholder
+
+  - entity: CLAIM_ID
+    patterns:
+      - name: claim_id_format
+        regex: '\bCLM-[0-9]{6}\b'
+        score: 0.9
+    context:
+      - claim
+      - claim number
+      - claimant

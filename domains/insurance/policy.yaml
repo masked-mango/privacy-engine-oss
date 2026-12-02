@@ -1,0 +1,236 @@
+# Phase 2's policy schema (src/privacy_engine/policy/schema.py) -- taxonomy
+# rule id -> a resolution LADDER (levels: list[TransformLevel]), most rules
+# here still one-level, the shape supports more (Phase 3 escalation).
+# Renamed from Phase 1's transform_config.yaml (docs/adr/0008/0016) -- the
+# ladder shape survived the rename unchanged.
+version: 1
+domain: insurance
+rules:
+  policy_number_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  claim_id_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  name_fields_regex:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  email_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  mail_substring:
+    # Never actually the winning rule against real data (exact tier beats
+    # substring in classify/matcher.py's precedence), but every rule id in
+    # the taxonomy gets an entry here for audit completeness, and in case a
+    # future field name only matches this looser rule.
+    levels:
+      - action: suppress_column
+  phone_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  dob_exact:
+    levels:
+      - action: generalise_age
+        config: { band_size: 5, max_plausible_age: 120 }
+  postcode_exact:
+    levels:
+      - action: generalise_structured_code
+        config: { format: uk_postcode, level: district }
+  gender_exact:
+    # No Phase 1 transform exists for categorical quasi-identifiers --
+    # fail-closed suppress rather than passing a raw quasi-identifier
+    # through. See docs/adr/0012.
+    levels:
+      - action: suppress_column
+  occupation_exact:
+    levels:
+      - action: suppress_column
+  salary_or_premium_regex:
+    # Explicit product decision, not an oversight: salary and premium are
+    # RETAINED unchanged (passthrough), not banded. Rationale: salary is a
+    # personal/financial attribute that is useful downstream (analytics)
+    # and not by itself an identifier; premium is core insurance business
+    # data. Neither is a quasi-identifier in this pack's threat model --
+    # only dob_exact/postcode_exact feed suppress_rare's k-anonymity
+    # grouping below. `passthrough` also guarantees the field's original
+    # numeric dtype is preserved end to end (see orchestrator.py's
+    # _STRING_OUTPUT_ACTIONS: passthrough is deliberately excluded from
+    # the set of actions that force a string output column), so this does
+    # not break a downstream pipeline expecting a numeric salary/premium
+    # column. generalise_numeric_band remains a fully supported engine
+    # capability (see TRANSFORM_COVERAGE.md) -- this is a policy choice
+    # for THIS domain pack, not a capability gap.
+    levels:
+      - action: passthrough
+  notes_free_text_substring:
+    # threshold 0.4, not the initially-assumed 0.5: scripts/
+    # sweep_redaction_thresholds.py measured 0.4 dominating 0.5 on BOTH
+    # recall (0.953 vs 0.873) and precision (0.663 vs 0.642) for this
+    # model/corpus (tests/fixtures/redaction_benchmarks.json) -- a
+    # measured choice, not the round-number default. model_name/
+    # model_version are omitted, taking transforms/redact.py's pinned
+    # DEFAULT_MODEL_NAME/VERSION.
+    levels:
+      - action: redact_free_text
+        config: { threshold: 0.4 }
+  currency_code_exact:
+    levels:
+      - action: passthrough
+  record_id_exact:
+    levels:
+      - action: passthrough
+  address_exact:
+    # Explicit product decision: retained unchanged. See the comment on
+    # taxonomy.yaml's address_exact rule.
+    levels:
+      - action: passthrough
+  city_exact:
+    levels:
+      - action: passthrough
+  insurance_type_exact:
+    levels:
+      - action: passthrough
+  status_exact:
+    levels:
+      - action: passthrough
+  ssn_exact:
+    # CONFIRMED explicit decision (not a default, not an oversight): a
+    # real US Social Security Number is retained RAW, unlike every other
+    # direct_identifier in this pack (policy_number/claim_id/name/email/
+    # phone_number all pseudonymise). The operator was explicitly warned
+    # this defeats anonymisation for this field before confirming. If
+    # this pack's threat model changes, switch this to
+    # `{action: pseudonymise, config: {token_length: 16}}` -- same shape
+    # as every other direct identifier here, no other change needed.
+    levels:
+      - action: passthrough
+  policyholder_name_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  contact_number_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  doctor_name_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  hospital_name_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  claim_reason_exact:
+    levels:
+      - action: suppress_column
+  claim_status_exact:
+    levels:
+      - action: passthrough
+  policy_type_exact:
+    levels:
+      - action: passthrough
+  payment_method_exact:
+    levels:
+      - action: passthrough
+  branch_code_exact:
+    levels:
+      - action: passthrough
+  processing_days_exact:
+    levels:
+      - action: passthrough
+  currency_exact:
+    levels:
+      - action: passthrough
+  incident_type_exact:
+    levels:
+      - action: passthrough
+  incident_date_exact:
+    levels:
+      - action: passthrough
+  claim_date_exact:
+    levels:
+      - action: passthrough
+  settlement_date_exact:
+    levels:
+      - action: passthrough
+  claim_amount_exact:
+    levels:
+      - action: passthrough
+  is_fraudulent_exact:
+    # CONFIRMED explicit decision: a fraud accusation flag is a
+    # materially sensitive attribute, retained raw anyway. Same pattern
+    # as ssn_exact -- if this pack's threat model changes, this is the
+    # one line to edit.
+    levels:
+      - action: passthrough
+
+category_fallback:
+  direct_identifier:
+    levels: [{ action: suppress_column }]
+  quasi_identifier:
+    levels: [{ action: suppress_column }]
+  sensitive_attribute:
+    levels: [{ action: suppress_column }]
+  free_text:
+    levels: [{ action: suppress_column }]
+  special_category:
+    # GDPR Art. 9 default -- suppress. Required by TransformConfig's
+    # completeness validator now that Category.SPECIAL_CATEGORY exists
+    # (Phase 2 Step 2); no rule in this pack currently classifies a field
+    # special_category, so this is infrastructure for a future field, not
+    # exercised by the golden demo -- same pattern as Category.PROHIBITED
+    # in docs/adr/0012.
+    levels: [{ action: suppress_column }]
+  non_sensitive:
+    levels: [{ action: passthrough }]
+  unclassified:
+    levels: [{ action: suppress_column }]
+
+suppress_rare:
+  k: 5
+  strategy: drop
+  # dob_exact AND postcode_exact -- PHASE_3_PLAN.md decision 6 (docs/adr/
+  # 0017's sibling note). Earlier revisions of this pack grouped on
+  # dob_exact alone, reasoning that adding postcode drove suppression to
+  # ~100% on a 100-row dataset. That reasoning was backwards: Phase 3's
+  # validation checks measure the QI set from classification provenance,
+  # NOT from this enforcement selector (PHASE_3_PLAN.md section 4.1/4.3)
+  # -- so postcode was ALREADY a real re-identification surface in the
+  # released output, just never enforced against. The engine was telling
+  # the truth; the pack was under-suppressing. Fixed here, not by
+  # narrowing what the validator measures. The golden dataset was grown
+  # to 600 rows (scripts/generate_golden_dataset.py) specifically so this
+  # widened grouping produces genuine, illustrative suppression (~14% of
+  # rows) rather than the fully degenerate all-rows-suppressed outcome a
+  # 100-row dataset produced.
+  quasi_id_rules: [dob_exact, postcode_exact]
+
+validation:
+  # k defaults to suppress_rare.k above when not separately declared here.
+  checks:
+    k_anonymity: { enabled: true, weight: 0.4 }
+    uniqueness: { enabled: true, weight: 0.3 }
+    prosecutor_risk: { enabled: true, weight: 0.2 }
+    marketer_risk: { enabled: true, weight: 0.1 }
+    journalist_risk: { enabled: false }
+  thresholds:
+    medium: 0.25
+    high: 0.50
+    critical: 0.75
+  # PHASE_4_PLAN.md section 0.1/6.2: measured for this (model, threshold,
+  # recognizer_set_hash) against tests/fixtures/redaction_benchmarks.json
+  # -- overall recall 0.953, PERSON 0.967, EMAIL_ADDRESS 1.0. Floors below
+  # leave real margin rather than hugging the measured value, so a small
+  # model/corpus drift doesn't immediately block releases on a rounding
+  # difference. Both an overall AND per-entity floor are declared here
+  # (HR's policy.yaml declares only an overall floor) -- each is checked
+  # independently, and either alone is a valid, complete configuration.
+  min_redaction_recall: 0.85
+  min_redaction_recall_per_entity:
+    PERSON: 0.9
+    EMAIL_ADDRESS: 0.9

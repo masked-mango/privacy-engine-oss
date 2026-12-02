@@ -1,0 +1,110 @@
+# See domains/insurance/policy.yaml's module comment for the ladder-shape
+# rationale (docs/adr/0008/0016). Phase 2 Step 1: onboarded using ONLY
+# actions already in transforms/registry.py -- no new transform was
+# needed for this pack, which is itself part of the Step 1 gate
+# (git diff --stat src/privacy_engine/ empty across that step).
+version: 1
+domain: healthcare
+rules:
+  patient_id_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  name_fields_regex:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  email_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  phone_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  policy_number_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  dob_exact:
+    levels:
+      - action: generalise_age
+        config: { band_size: 5, max_plausible_age: 120 }
+  gender_exact:
+    # No Phase 1 transform exists for categorical quasi-identifiers --
+    # fail-closed suppress, same as insurance's gender_exact/occupation_exact
+    # and HR's department_exact. See docs/adr/0012.
+    levels:
+      - action: suppress_column
+  last_visit_exact:
+    # No prior explicit "retain raw" decision for this pack (unlike
+    # insurance's claim dates) -- a precise visit date is more sensitive in
+    # a healthcare context (reveals health-seeking behavior timing), so the
+    # safer default is generalised, not retained.
+    levels:
+      - action: generalise_date
+        config: { granularity: month }
+  latitude_exact:
+    # No structured-code/geo-coordinate transform exists in Phase 1 --
+    # fail-closed suppress rather than passing a precise, highly identifying
+    # coordinate through unmodified.
+    levels:
+      - action: suppress_column
+  longitude_exact:
+    levels:
+      - action: suppress_column
+  blood_type_exact:
+    # Health data, suppress by default -- see taxonomy.yaml's module
+    # docstring on the future special_category migration.
+    levels:
+      - action: suppress_column
+  diagnosis_exact:
+    levels:
+      - action: suppress_column
+  medication_exact:
+    levels:
+      - action: suppress_column
+  insurance_provider_exact:
+    levels:
+      - action: passthrough
+
+category_fallback:
+  direct_identifier:
+    levels: [{ action: suppress_column }]
+  quasi_identifier:
+    levels: [{ action: suppress_column }]
+  sensitive_attribute:
+    levels: [{ action: suppress_column }]
+  free_text:
+    levels: [{ action: suppress_column }]
+  special_category:
+    # GDPR Art. 9 default -- suppress. Required by TransformConfig's
+    # completeness validator now that Category.SPECIAL_CATEGORY exists
+    # (Phase 2 Step 2). blood_type/diagnosis/medication are NOT yet
+    # reclassified to special_category here -- they stay sensitive_
+    # attribute with their existing rule-level suppress_column overrides
+    # until Step 6, when the Justification mechanism exists to make
+    # retaining them (for downstream training) an audited decision rather
+    # than a bare reclassification with no capability behind it.
+    levels: [{ action: suppress_column }]
+  non_sensitive:
+    levels: [{ action: passthrough }]
+  unclassified:
+    levels: [{ action: suppress_column }]
+
+suppress_rare:
+  k: 5
+  strategy: drop
+  quasi_id_rules: [dob_exact]
+
+validation:
+  checks:
+    k_anonymity: { enabled: true, weight: 0.4 }
+    uniqueness: { enabled: true, weight: 0.3 }
+    prosecutor_risk: { enabled: true, weight: 0.2 }
+    marketer_risk: { enabled: true, weight: 0.1 }
+    journalist_risk: { enabled: false }
+  thresholds:
+    medium: 0.25
+    high: 0.50
+    critical: 0.75

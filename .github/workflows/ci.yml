@@ -1,0 +1,114 @@
+# PHASE_6_PLAN.md section 5 / step 7, docs/adr/0036.
+#
+# NOT YET RUN ON GITHUB ACTIONS -- no `gh` CLI and no push credentials in
+# this environment, so this workflow has never executed on real GitHub
+# infrastructure. Every command it runs HAS been executed for real,
+# locally, against a real Docker engine (Rancher Desktop, docs/adr/0035
+# section 0): ruff/mypy/pytest+coverage all pass, and `docker build
+# --target runtime` + `./scripts/verify_docker_image.sh` both pass,
+# including the shipped CMD actually starting and serving /health and
+# /ready -- so the docker job's own commands are confirmed correct, only
+# their execution on GitHub's runners (network access, gitleaks/trivy
+# action versions resolving, runner resource limits) remains unconfirmed.
+# `git push` from this environment is not possible; the first real
+# Actions run, once this is pushed, is what confirms the rest.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-typecheck-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          # Matches the Dockerfile's python:3.12.7-slim base exactly
+          # (docs/adr/0035) -- CI, the container, and local dev all
+          # resolve the same interpreter, the strongest footing for this
+          # project's byte-identity determinism claims (CLAUDE.md
+          # section 4/section 11) to hold across every environment that
+          # runs this code.
+          python-version: "3.12.7"
+
+      - name: Install Poetry
+        run: pip install poetry==2.4.1
+
+      - name: Install dependencies
+        run: poetry install --no-interaction
+
+      - name: Lint (ruff)
+        run: |
+          poetry run ruff check .
+          poetry run ruff format --check .
+
+      - name: Typecheck (mypy --strict)
+        run: poetry run mypy --strict src/privacy_engine
+
+      - name: Test (pytest) + coverage gate
+        # One invocation, not two: the coverage-scoped run below already
+        # executes pytest's full testpaths (pyproject.toml's
+        # [tool.pytest.ini_options], "tests") -- --cov restricts which
+        # SOURCE is measured, not which tests run. The previous version
+        # of this workflow ran pytest a second, plain time first, which
+        # re-ran every test with zero additional signal; collapsed here.
+        #
+        # PHASE_6_PLAN.md section 6.1's command, verbatim -- six packages,
+        # threshold unchanged at 90. "Lowering the threshold is not a way
+        # to pass Step 0" applies equally here: this command is the one
+        # the plan states explicitly so the gate and CI cannot drift:
+        # jobs/ and api/ (added after the plan's own six were named) are
+        # deliberately NOT folded in here -- both are covered by their
+        # own test suites at 98%+ (docs/adr/0033, docs/adr/0034), verified
+        # separately rather than silently expanding a command the plan
+        # states as fixed.
+        run: |
+          poetry run pytest \
+            --cov=src/privacy_engine/classify \
+            --cov=src/privacy_engine/transforms \
+            --cov=src/privacy_engine/policy \
+            --cov=src/privacy_engine/validate \
+            --cov=src/privacy_engine/vault \
+            --cov=src/privacy_engine/observability \
+            --cov-fail-under=90
+
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: lint-typecheck-test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build runtime image
+        # Tagged ci-runtime specifically so the trivy step below has a
+        # stable reference -- scripts/verify_docker_image.sh (next step)
+        # builds its OWN runtime + verify images under dynamically
+        # generated tags, and Docker's layer cache makes that second
+        # runtime build here near-instant, so this is not wasted work:
+        # it is the one tag trivy needs that the script's own tags don't
+        # provide.
+        run: docker build --target runtime -t privacy-engine:ci-runtime .
+
+      - name: Image verification (PHASE_6_PLAN.md section 6.3)
+        # Non-root, no baked secret, spaCy model LABEL present, then the
+        # golden pipeline run INSIDE the built image -- docs/adr/0035's
+        # four proof points at once.
+        run: ./scripts/verify_docker_image.sh
+
+      - name: Image vulnerability scan (trivy)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: privacy-engine:ci-runtime
+          severity: "CRITICAL,HIGH"
+          exit-code: "1"
+          ignore-unfixed: true

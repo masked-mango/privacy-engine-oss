@@ -1,0 +1,31 @@
+# Never sent to the Docker build context -- keeps the context small and,
+# more importantly, keeps anything secret-shaped or purely local out of
+# reach of any COPY instruction in Dockerfile, even an accidental one.
+
+.git/
+.github/
+
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+.env
+.env.*
+*.pem
+*.key
+
+.idea/
+.DS_Store
+
+docs/
+*.md
+!README.md

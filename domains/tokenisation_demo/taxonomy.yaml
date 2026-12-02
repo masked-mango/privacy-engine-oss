@@ -1,0 +1,44 @@
+# Phase 5's golden tokenisation pack (docs/adr/0029). Deliberately small,
+# same reasoning as domains/hr/taxonomy.yaml's docstring: this pack's job
+# is proving reversible_encrypt/subject_id_field work end to end through a
+# real run_pipeline() call against a real Vault, not covering every
+# field-type combination -- insurance/hr/healthcare already do that for
+# every OTHER action.
+version: 1
+domain: tokenisation_demo
+rules:
+  - id: subject_id_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "subject_id"
+    case_sensitive: false
+    description: >-
+      The data subject's raw identifier. Declared as this pack's
+      subject_id_field in policy.yaml -- reversible_encrypt routes every
+      other column off the RAW value of this field (captured before this
+      column's own action runs, docs/adr/0027), regardless of what action
+      this field itself resolves to.
+
+  - id: ssn_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "ssn"
+    case_sensitive: false
+    description: >-
+      The field reversible_encrypt actually protects in this demo -- a
+      direct identifier where a legitimate DSAR may need the original
+      value back, which pseudonymise's one-way hash can never provide.
+
+  - id: dob_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "dob"
+    case_sensitive: false
+    description: "Date of birth. Same rule id/pattern insurance and healthcare use."
+
+  - id: country_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "country"
+    case_sensitive: false
+    description: "Two-letter country code -- non-sensitive, passed through."

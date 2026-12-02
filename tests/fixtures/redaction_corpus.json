@@ -1,0 +1,1166 @@
+[
+  {
+    "id": "simple_person_org_0",
+    "template_id": "simple_person_org",
+    "text": "Sarah Chen called to report a delayed claim on behalf of Blackwood Partners.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 10,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 57,
+        "end": 75,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "simple_person_org_1",
+    "template_id": "simple_person_org",
+    "text": "Liam Fitzgerald called to report a delayed claim on behalf of Meridian Health.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 15,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 62,
+        "end": 77,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "simple_person_org_2",
+    "template_id": "simple_person_org",
+    "text": "Michael Nkosi called to report a delayed claim on behalf of Blackwood Partners.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 13,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 60,
+        "end": 78,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "simple_person_org_3",
+    "template_id": "simple_person_org",
+    "text": "Grace Okonkwo called to report a delayed claim on behalf of Riverside Motors.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 13,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 60,
+        "end": 76,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "simple_person_org_4",
+    "template_id": "simple_person_org",
+    "text": "Marcus Webb called to report a delayed claim on behalf of Northstar Assurance.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 11,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 58,
+        "end": 77,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "simple_person_org_5",
+    "template_id": "simple_person_org",
+    "text": "Thomas Nguyen called to report a delayed claim on behalf of Northstar Assurance.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 13,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 60,
+        "end": 79,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "multi_entity_0",
+    "template_id": "multi_entity",
+    "text": "Thomas Nguyen from Acme Logistics confirmed the address in Edinburgh. Reach them at +44 141 620 0451 or p.patel@example.net.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 13,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 19,
+        "end": 33,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "start": 59,
+        "end": 68,
+        "entity_type": "LOCATION"
+      },
+      {
+        "start": 84,
+        "end": 100,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 104,
+        "end": 123,
+        "entity_type": "EMAIL_ADDRESS"
+      }
+    ]
+  },
+  {
+    "id": "multi_entity_1",
+    "template_id": "multi_entity",
+    "text": "Thomas Nguyen from Kingsley and Co confirmed the address in Edinburgh. Reach them at 07700 900123 or m.webb@example.org.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 13,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 19,
+        "end": 34,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "start": 60,
+        "end": 69,
+        "entity_type": "LOCATION"
+      },
+      {
+        "start": 85,
+        "end": 97,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 101,
+        "end": 119,
+        "entity_type": "EMAIL_ADDRESS"
+      }
+    ]
+  },
+  {
+    "id": "multi_entity_2",
+    "template_id": "multi_entity",
+    "text": "Sarah Chen from Acme Logistics confirmed the address in Manchester. Reach them at 07700 900123 or m.webb@example.org.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 10,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 16,
+        "end": 30,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "start": 56,
+        "end": 66,
+        "entity_type": "LOCATION"
+      },
+      {
+        "start": 82,
+        "end": 94,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 98,
+        "end": 116,
+        "entity_type": "EMAIL_ADDRESS"
+      }
+    ]
+  },
+  {
+    "id": "multi_entity_3",
+    "template_id": "multi_entity",
+    "text": "Marcus Webb from Meridian Health confirmed the address in Cardiff. Reach them at 020 7946 0958 or j.obrien@example.com.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 11,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 17,
+        "end": 32,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "start": 58,
+        "end": 65,
+        "entity_type": "LOCATION"
+      },
+      {
+        "start": 81,
+        "end": 94,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 98,
+        "end": 118,
+        "entity_type": "EMAIL_ADDRESS"
+      }
+    ]
+  },
+  {
+    "id": "multi_entity_4",
+    "template_id": "multi_entity",
+    "text": "Thomas Nguyen from Kingsley and Co confirmed the address in Leeds. Reach them at +44 141 620 0451 or m.webb@example.org.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 13,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 19,
+        "end": 34,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "start": 60,
+        "end": 65,
+        "entity_type": "LOCATION"
+      },
+      {
+        "start": 81,
+        "end": 97,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 101,
+        "end": 119,
+        "entity_type": "EMAIL_ADDRESS"
+      }
+    ]
+  },
+  {
+    "id": "multi_entity_5",
+    "template_id": "multi_entity",
+    "text": "Elena Vasquez from Acme Logistics confirmed the address in London. Reach them at +44 141 620 0451 or s.chen@example.com.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 13,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 19,
+        "end": 33,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "start": 59,
+        "end": 65,
+        "entity_type": "LOCATION"
+      },
+      {
+        "start": 81,
+        "end": 97,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 101,
+        "end": 119,
+        "entity_type": "EMAIL_ADDRESS"
+      }
+    ]
+  },
+  {
+    "id": "possessive_0",
+    "template_id": "possessive",
+    "text": "Priya Patel's policy was flagged for manual review after the Acme Logistics audit.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 11,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 61,
+        "end": 75,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "possessive_1",
+    "template_id": "possessive",
+    "text": "Priya Patel's policy was flagged for manual review after the Blackwood Partners audit.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 11,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 61,
+        "end": 79,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "possessive_2",
+    "template_id": "possessive",
+    "text": "Fatima Al-Rashid's policy was flagged for manual review after the Acme Logistics audit.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 16,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 66,
+        "end": 80,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "possessive_3",
+    "template_id": "possessive",
+    "text": "Aoife Byrne's policy was flagged for manual review after the Kingsley and Co audit.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 11,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 61,
+        "end": 76,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "possessive_4",
+    "template_id": "possessive",
+    "text": "Marcus Webb's policy was flagged for manual review after the Kingsley and Co audit.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 11,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 61,
+        "end": 76,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "possessive_5",
+    "template_id": "possessive",
+    "text": "Grace Okonkwo's policy was flagged for manual review after the Riverside Motors audit.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 13,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 63,
+        "end": 79,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "contact_only_0",
+    "template_id": "contact_only",
+    "text": "Please call +44 7911 123456 or email s.chen@example.com to follow up with Thomas Nguyen.",
+    "spans": [
+      {
+        "start": 12,
+        "end": 27,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 37,
+        "end": 55,
+        "entity_type": "EMAIL_ADDRESS"
+      },
+      {
+        "start": 74,
+        "end": 87,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  {
+    "id": "contact_only_1",
+    "template_id": "contact_only",
+    "text": "Please call 07700 900123 or email d.kim@example.net to follow up with Liam Fitzgerald.",
+    "spans": [
+      {
+        "start": 12,
+        "end": 24,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 34,
+        "end": 51,
+        "entity_type": "EMAIL_ADDRESS"
+      },
+      {
+        "start": 70,
+        "end": 85,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  {
+    "id": "contact_only_2",
+    "template_id": "contact_only",
+    "text": "Please call +44 161 496 0122 or email p.patel@example.net to follow up with Aoife Byrne.",
+    "spans": [
+      {
+        "start": 12,
+        "end": 28,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 38,
+        "end": 57,
+        "entity_type": "EMAIL_ADDRESS"
+      },
+      {
+        "start": 76,
+        "end": 87,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  {
+    "id": "contact_only_3",
+    "template_id": "contact_only",
+    "text": "Please call 07700 900123 or email m.webb@example.org to follow up with Priya Patel.",
+    "spans": [
+      {
+        "start": 12,
+        "end": 24,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 34,
+        "end": 52,
+        "entity_type": "EMAIL_ADDRESS"
+      },
+      {
+        "start": 71,
+        "end": 82,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  {
+    "id": "contact_only_4",
+    "template_id": "contact_only",
+    "text": "Please call +44 7911 123456 or email p.patel@example.net to follow up with Sarah Chen.",
+    "spans": [
+      {
+        "start": 12,
+        "end": 27,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 37,
+        "end": 56,
+        "entity_type": "EMAIL_ADDRESS"
+      },
+      {
+        "start": 75,
+        "end": 85,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  {
+    "id": "contact_only_5",
+    "template_id": "contact_only",
+    "text": "Please call +44 141 620 0451 or email p.patel@example.net to follow up with David Kim.",
+    "spans": [
+      {
+        "start": 12,
+        "end": 28,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 38,
+        "end": 57,
+        "entity_type": "EMAIL_ADDRESS"
+      },
+      {
+        "start": 76,
+        "end": 85,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  {
+    "id": "location_focus_0",
+    "template_id": "location_focus",
+    "text": "The incident occurred near the Riverside Motors branch in Bristol, witnessed by Grace Okonkwo.",
+    "spans": [
+      {
+        "start": 31,
+        "end": 47,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "start": 58,
+        "end": 65,
+        "entity_type": "LOCATION"
+      },
+      {
+        "start": 80,
+        "end": 93,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  {
+    "id": "location_focus_1",
+    "template_id": "location_focus",
+    "text": "The incident occurred near the Kingsley and Co branch in Manchester, witnessed by Aoife Byrne.",
+    "spans": [
+      {
+        "start": 31,
+        "end": 46,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "start": 57,
+        "end": 67,
+        "entity_type": "LOCATION"
+      },
+      {
+        "start": 82,
+        "end": 93,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  {
+    "id": "location_focus_2",
+    "template_id": "location_focus",
+    "text": "The incident occurred near the Riverside Motors branch in Manchester, witnessed by Fatima Al-Rashid.",
+    "spans": [
+      {
+        "start": 31,
+        "end": 47,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "start": 58,
+        "end": 68,
+        "entity_type": "LOCATION"
+      },
+      {
+        "start": 83,
+        "end": 99,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  {
+    "id": "location_focus_3",
+    "template_id": "location_focus",
+    "text": "The incident occurred near the Northstar Assurance branch in Birmingham, witnessed by Liam Fitzgerald.",
+    "spans": [
+      {
+        "start": 31,
+        "end": 50,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "start": 61,
+        "end": 71,
+        "entity_type": "LOCATION"
+      },
+      {
+        "start": 86,
+        "end": 101,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  {
+    "id": "location_focus_4",
+    "template_id": "location_focus",
+    "text": "The incident occurred near the Northstar Assurance branch in London, witnessed by Michael Nkosi.",
+    "spans": [
+      {
+        "start": 31,
+        "end": 50,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "start": 61,
+        "end": 67,
+        "entity_type": "LOCATION"
+      },
+      {
+        "start": 82,
+        "end": 95,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  {
+    "id": "location_focus_5",
+    "template_id": "location_focus",
+    "text": "The incident occurred near the Northstar Assurance branch in Manchester, witnessed by David Kim.",
+    "spans": [
+      {
+        "start": 31,
+        "end": 50,
+        "entity_type": "ORGANIZATION"
+      },
+      {
+        "start": 61,
+        "end": 71,
+        "entity_type": "LOCATION"
+      },
+      {
+        "start": 86,
+        "end": 95,
+        "entity_type": "PERSON"
+      }
+    ]
+  },
+  {
+    "id": "two_people_0",
+    "template_id": "two_people",
+    "text": "Priya Patel spoke with Grace Okonkwo regarding the Acme Logistics settlement.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 11,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 23,
+        "end": 36,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 51,
+        "end": 65,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "two_people_1",
+    "template_id": "two_people",
+    "text": "Grace Okonkwo spoke with Liam Fitzgerald regarding the Meridian Health settlement.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 13,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 25,
+        "end": 40,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 55,
+        "end": 70,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "two_people_2",
+    "template_id": "two_people",
+    "text": "Thomas Nguyen spoke with Fatima Al-Rashid regarding the Acme Logistics settlement.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 13,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 25,
+        "end": 41,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 56,
+        "end": 70,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "two_people_3",
+    "template_id": "two_people",
+    "text": "Liam Fitzgerald spoke with Aoife Byrne regarding the Northstar Assurance settlement.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 15,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 27,
+        "end": 38,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 53,
+        "end": 72,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "two_people_4",
+    "template_id": "two_people",
+    "text": "Michael Nkosi spoke with Thomas Nguyen regarding the Acme Logistics settlement.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 13,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 25,
+        "end": 38,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 53,
+        "end": 67,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "two_people_5",
+    "template_id": "two_people",
+    "text": "Priya Patel spoke with Sarah Chen regarding the Acme Logistics settlement.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 11,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 23,
+        "end": 33,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 48,
+        "end": 62,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "no_entities_0",
+    "template_id": "no_entities",
+    "text": "The claim was processed within the standard five-day window.",
+    "spans": []
+  },
+  {
+    "id": "no_entities_1",
+    "template_id": "no_entities",
+    "text": "The claim was processed within the standard five-day window.",
+    "spans": []
+  },
+  {
+    "id": "no_entities_2",
+    "template_id": "no_entities",
+    "text": "The claim was processed within the standard five-day window.",
+    "spans": []
+  },
+  {
+    "id": "no_entities_3",
+    "template_id": "no_entities",
+    "text": "The claim was processed within the standard five-day window.",
+    "spans": []
+  },
+  {
+    "id": "no_entities_4",
+    "template_id": "no_entities",
+    "text": "The claim was processed within the standard five-day window.",
+    "spans": []
+  },
+  {
+    "id": "no_entities_5",
+    "template_id": "no_entities",
+    "text": "The claim was processed within the standard five-day window.",
+    "spans": []
+  },
+  {
+    "id": "email_and_person_only_0",
+    "template_id": "email_and_person_only",
+    "text": "Marcus Webb can be reached at m.webb@example.org for further documentation.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 11,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 30,
+        "end": 48,
+        "entity_type": "EMAIL_ADDRESS"
+      }
+    ]
+  },
+  {
+    "id": "email_and_person_only_1",
+    "template_id": "email_and_person_only",
+    "text": "Liam Fitzgerald can be reached at s.chen@example.com for further documentation.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 15,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 34,
+        "end": 52,
+        "entity_type": "EMAIL_ADDRESS"
+      }
+    ]
+  },
+  {
+    "id": "email_and_person_only_2",
+    "template_id": "email_and_person_only",
+    "text": "David Kim can be reached at s.chen@example.com for further documentation.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 9,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 28,
+        "end": 46,
+        "entity_type": "EMAIL_ADDRESS"
+      }
+    ]
+  },
+  {
+    "id": "email_and_person_only_3",
+    "template_id": "email_and_person_only",
+    "text": "Liam Fitzgerald can be reached at f.alrashid@example.org for further documentation.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 15,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 34,
+        "end": 56,
+        "entity_type": "EMAIL_ADDRESS"
+      }
+    ]
+  },
+  {
+    "id": "email_and_person_only_4",
+    "template_id": "email_and_person_only",
+    "text": "Michael Nkosi can be reached at p.patel@example.net for further documentation.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 13,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 32,
+        "end": 51,
+        "entity_type": "EMAIL_ADDRESS"
+      }
+    ]
+  },
+  {
+    "id": "email_and_person_only_5",
+    "template_id": "email_and_person_only",
+    "text": "Liam Fitzgerald can be reached at j.obrien@example.com for further documentation.",
+    "spans": [
+      {
+        "start": 0,
+        "end": 15,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 34,
+        "end": 54,
+        "entity_type": "EMAIL_ADDRESS"
+      }
+    ]
+  },
+  {
+    "id": "initials_and_org_0",
+    "template_id": "initials_and_org",
+    "text": "Adjuster notes: caller (David Kim) referred the case to Northstar Assurance for secondary review.",
+    "spans": [
+      {
+        "start": 24,
+        "end": 33,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 56,
+        "end": 75,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "initials_and_org_1",
+    "template_id": "initials_and_org",
+    "text": "Adjuster notes: caller (Marcus Webb) referred the case to Riverside Motors for secondary review.",
+    "spans": [
+      {
+        "start": 24,
+        "end": 35,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 58,
+        "end": 74,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "initials_and_org_2",
+    "template_id": "initials_and_org",
+    "text": "Adjuster notes: caller (Sarah Chen) referred the case to Acme Logistics for secondary review.",
+    "spans": [
+      {
+        "start": 24,
+        "end": 34,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 57,
+        "end": 71,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "initials_and_org_3",
+    "template_id": "initials_and_org",
+    "text": "Adjuster notes: caller (Liam Fitzgerald) referred the case to Meridian Health for secondary review.",
+    "spans": [
+      {
+        "start": 24,
+        "end": 39,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 62,
+        "end": 77,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "initials_and_org_4",
+    "template_id": "initials_and_org",
+    "text": "Adjuster notes: caller (Grace Okonkwo) referred the case to Northstar Assurance for secondary review.",
+    "spans": [
+      {
+        "start": 24,
+        "end": 37,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 60,
+        "end": 79,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "initials_and_org_5",
+    "template_id": "initials_and_org",
+    "text": "Adjuster notes: caller (James O'Brien) referred the case to Riverside Motors for secondary review.",
+    "spans": [
+      {
+        "start": 24,
+        "end": 37,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 60,
+        "end": 76,
+        "entity_type": "ORGANIZATION"
+      }
+    ]
+  },
+  {
+    "id": "phone_and_location_0",
+    "template_id": "phone_and_location",
+    "text": "A callback was scheduled at +44 141 620 0451 while Elena Vasquez was travelling through Leeds.",
+    "spans": [
+      {
+        "start": 28,
+        "end": 44,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 51,
+        "end": 64,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 88,
+        "end": 93,
+        "entity_type": "LOCATION"
+      }
+    ]
+  },
+  {
+    "id": "phone_and_location_1",
+    "template_id": "phone_and_location",
+    "text": "A callback was scheduled at +44 141 620 0451 while Thomas Nguyen was travelling through Edinburgh.",
+    "spans": [
+      {
+        "start": 28,
+        "end": 44,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 51,
+        "end": 64,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 88,
+        "end": 97,
+        "entity_type": "LOCATION"
+      }
+    ]
+  },
+  {
+    "id": "phone_and_location_2",
+    "template_id": "phone_and_location",
+    "text": "A callback was scheduled at +44 161 496 0122 while Elena Vasquez was travelling through Birmingham.",
+    "spans": [
+      {
+        "start": 28,
+        "end": 44,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 51,
+        "end": 64,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 88,
+        "end": 98,
+        "entity_type": "LOCATION"
+      }
+    ]
+  },
+  {
+    "id": "phone_and_location_3",
+    "template_id": "phone_and_location",
+    "text": "A callback was scheduled at +44 7911 123456 while Priya Patel was travelling through Bristol.",
+    "spans": [
+      {
+        "start": 28,
+        "end": 43,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 50,
+        "end": 61,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 85,
+        "end": 92,
+        "entity_type": "LOCATION"
+      }
+    ]
+  },
+  {
+    "id": "phone_and_location_4",
+    "template_id": "phone_and_location",
+    "text": "A callback was scheduled at 020 7946 0958 while Liam Fitzgerald was travelling through London.",
+    "spans": [
+      {
+        "start": 28,
+        "end": 41,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 48,
+        "end": 63,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 87,
+        "end": 93,
+        "entity_type": "LOCATION"
+      }
+    ]
+  },
+  {
+    "id": "phone_and_location_5",
+    "template_id": "phone_and_location",
+    "text": "A callback was scheduled at 020 7946 0958 while Fatima Al-Rashid was travelling through Glasgow.",
+    "spans": [
+      {
+        "start": 28,
+        "end": 41,
+        "entity_type": "PHONE_NUMBER"
+      },
+      {
+        "start": 48,
+        "end": 64,
+        "entity_type": "PERSON"
+      },
+      {
+        "start": 88,
+        "end": 95,
+        "entity_type": "LOCATION"
+      }
+    ]
+  }
+]

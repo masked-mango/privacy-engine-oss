@@ -1,0 +1,56 @@
+# Phase 5's golden tokenisation pack (docs/adr/0029). subject_id itself
+# is pseudonymised in the OUTPUT (a one-way token, matching every other
+# domain pack's identifier convention) -- the RAW value is only ever used
+# internally, via the sidecar orchestrator.py captures before this rule's
+# own action runs, to route ssn's reversible_encrypt calls. This is the
+# worked example for docs/adr/0027's ordering fix: subject_id resolving
+# to a real (column-mutating) action, in a pack that ALSO uses
+# reversible_encrypt elsewhere, is exactly the scenario that fix exists
+# for.
+version: 1
+domain: tokenisation_demo
+rules:
+  subject_id_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  ssn_exact:
+    levels:
+      - action: reversible_encrypt
+  dob_exact:
+    levels:
+      - action: generalise_age
+        config: { band_size: 10, max_plausible_age: 120 }
+  country_exact:
+    levels:
+      - action: passthrough
+
+category_fallback:
+  direct_identifier:
+    levels: [{ action: suppress_column }]
+  quasi_identifier:
+    levels: [{ action: suppress_column }]
+  sensitive_attribute:
+    levels: [{ action: suppress_column }]
+  free_text:
+    levels: [{ action: suppress_column }]
+  special_category:
+    levels: [{ action: suppress_column }]
+  non_sensitive:
+    levels: [{ action: passthrough }]
+  unclassified:
+    levels: [{ action: suppress_column }]
+
+subject_id_field: subject_id
+
+validation:
+  checks:
+    k_anonymity: { enabled: true, weight: 1.0 }
+  thresholds:
+    medium: 0.25
+    high: 0.50
+    critical: 0.75
+  # k=1 deliberately trivial -- this pack's job is exercising
+  # reversible_encrypt end to end (docs/adr/0029), not demonstrating a
+  # realistic risk-appetite configuration the way insurance/hr do.
+  k: 1

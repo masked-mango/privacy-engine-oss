@@ -1,0 +1,353 @@
+{
+  "run_id": "874bfa23-76fc-4f18-988a-87d279351776",
+  "pipeline_version": "5",
+  "domain_pack": "insurance",
+  "domain_pack_version": 1,
+  "policy_version": 1,
+  "key_identifier": "PRIVACY_ENGINE_HMAC_KEY__INSURANCE",
+  "key_version": "v1",
+  "input_source": "tests/fixtures/golden_insurance.csv",
+  "input_row_count": 600,
+  "output_row_count": 511,
+  "reference_date": "2026-08-09",
+  "seed": null,
+  "sink_format": "parquet",
+  "sink_options": {
+    "compression": "snappy"
+  },
+  "column_renames": {},
+  "columns": [
+    {
+      "field_name": "Email",
+      "categories": [
+        "direct_identifier"
+      ],
+      "matched_rules": [
+        "email_exact"
+      ],
+      "resolved_by": "rule:email_exact",
+      "justification": null,
+      "action": "pseudonymise",
+      "config": {
+        "token_length": 16
+      },
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    },
+    {
+      "field_name": "adjuster_notes",
+      "categories": [
+        "free_text"
+      ],
+      "matched_rules": [
+        "notes_free_text_substring"
+      ],
+      "resolved_by": "rule:notes_free_text_substring",
+      "justification": null,
+      "action": "redact_free_text",
+      "config": {
+        "threshold": 0.4
+      },
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    },
+    {
+      "field_name": "claim_id",
+      "categories": [
+        "direct_identifier"
+      ],
+      "matched_rules": [
+        "claim_id_exact"
+      ],
+      "resolved_by": "rule:claim_id_exact",
+      "justification": null,
+      "action": "pseudonymise",
+      "config": {
+        "token_length": 16
+      },
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    },
+    {
+      "field_name": "currency_code",
+      "categories": [
+        "non_sensitive"
+      ],
+      "matched_rules": [
+        "currency_code_exact"
+      ],
+      "resolved_by": "rule:currency_code_exact",
+      "justification": null,
+      "action": "passthrough",
+      "config": {},
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    },
+    {
+      "field_name": "date_of_birth",
+      "categories": [
+        "quasi_identifier"
+      ],
+      "matched_rules": [
+        "dob_exact"
+      ],
+      "resolved_by": "rule:dob_exact",
+      "justification": null,
+      "action": "generalise_age",
+      "config": {
+        "band_size": 5,
+        "max_plausible_age": 120
+      },
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    },
+    {
+      "field_name": "first_name",
+      "categories": [
+        "direct_identifier"
+      ],
+      "matched_rules": [
+        "name_fields_regex"
+      ],
+      "resolved_by": "rule:name_fields_regex",
+      "justification": null,
+      "action": "pseudonymise",
+      "config": {
+        "token_length": 16
+      },
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    },
+    {
+      "field_name": "last_name",
+      "categories": [
+        "direct_identifier"
+      ],
+      "matched_rules": [
+        "name_fields_regex"
+      ],
+      "resolved_by": "rule:name_fields_regex",
+      "justification": null,
+      "action": "pseudonymise",
+      "config": {
+        "token_length": 16
+      },
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    },
+    {
+      "field_name": "phone_number",
+      "categories": [
+        "direct_identifier"
+      ],
+      "matched_rules": [
+        "phone_exact"
+      ],
+      "resolved_by": "rule:phone_exact",
+      "justification": null,
+      "action": "pseudonymise",
+      "config": {
+        "token_length": 16
+      },
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    },
+    {
+      "field_name": "policy_number",
+      "categories": [
+        "direct_identifier"
+      ],
+      "matched_rules": [
+        "policy_number_exact"
+      ],
+      "resolved_by": "rule:policy_number_exact",
+      "justification": null,
+      "action": "pseudonymise",
+      "config": {
+        "token_length": 16
+      },
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    },
+    {
+      "field_name": "postcode",
+      "categories": [
+        "quasi_identifier"
+      ],
+      "matched_rules": [
+        "postcode_exact"
+      ],
+      "resolved_by": "rule:postcode_exact",
+      "justification": null,
+      "action": "generalise_structured_code",
+      "config": {
+        "format": "uk_postcode",
+        "level": "district"
+      },
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    },
+    {
+      "field_name": "premium",
+      "categories": [
+        "sensitive_attribute"
+      ],
+      "matched_rules": [
+        "salary_or_premium_regex"
+      ],
+      "resolved_by": "rule:salary_or_premium_regex",
+      "justification": null,
+      "action": "passthrough",
+      "config": {},
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    },
+    {
+      "field_name": "row_id",
+      "categories": [
+        "non_sensitive"
+      ],
+      "matched_rules": [
+        "record_id_exact"
+      ],
+      "resolved_by": "rule:record_id_exact",
+      "justification": null,
+      "action": "passthrough",
+      "config": {},
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    },
+    {
+      "field_name": "salary",
+      "categories": [
+        "sensitive_attribute"
+      ],
+      "matched_rules": [
+        "salary_or_premium_regex"
+      ],
+      "resolved_by": "rule:salary_or_premium_regex",
+      "justification": null,
+      "action": "passthrough",
+      "config": {},
+      "null_count": 0,
+      "quarantined_count": 0,
+      "quarantine_reasons": {}
+    }
+  ],
+  "columns_suppressed": [
+    "gender",
+    "internal_flag_x9",
+    "occupation"
+  ],
+  "columns_dropped_by_allowlist": [],
+  "allowlist_entries_unmatched": [],
+  "suppression": {
+    "k": 5,
+    "quasi_ids": [
+      "date_of_birth",
+      "postcode"
+    ],
+    "strategy": "drop",
+    "groups_total": 95,
+    "groups_suppressed": 28,
+    "rows_in": 600,
+    "rows_out": 511,
+    "rows_suppressed": 89,
+    "violation_size_histogram": {
+      "1": 3,
+      "2": 4,
+      "3": 6,
+      "4": 15
+    },
+    "smallest_violating_group_size": 1
+  },
+  "suppress_rare_skipped_rules": [],
+  "validation": {
+    "checks": [
+      {
+        "name": "k_anonymity",
+        "status": "ok",
+        "score": 0.0,
+        "reason_code": null,
+        "detail": {
+          "k": 5,
+          "groups_total": 67,
+          "groups_below_k": 0,
+          "min_group_size": 5,
+          "rows_in_violating_groups": 0,
+          "rows_total": 511
+        },
+        "estimator": null
+      },
+      {
+        "name": "marketer_risk",
+        "status": "ok",
+        "score": 0.13111545988258316,
+        "reason_code": null,
+        "detail": {
+          "groups_total": 67,
+          "rows_total": 511
+        },
+        "estimator": null
+      },
+      {
+        "name": "prosecutor_risk",
+        "status": "ok",
+        "score": 0.2,
+        "reason_code": null,
+        "detail": {
+          "groups_total": 67,
+          "min_group_size": 5
+        },
+        "estimator": null
+      },
+      {
+        "name": "uniqueness",
+        "status": "ok",
+        "score": 0.0,
+        "reason_code": null,
+        "detail": {
+          "groups_total": 67,
+          "unique_groups": 0,
+          "rows_total": 511
+        },
+        "estimator": null
+      }
+    ]
+  },
+  "composite_score": 0.053111545988258325,
+  "risk_level": "low",
+  "gate_decision": "approve",
+  "gate_override": null,
+  "weights_renormalised": false,
+  "checks_not_configured": [],
+  "direct_identifiers_released": [],
+  "free_text_columns_released": [
+    "adjuster_notes"
+  ],
+  "redaction_benchmarks_consulted": [
+    {
+      "model_name": "en_core_web_sm",
+      "model_version": "3.8.0",
+      "threshold": 0.4,
+      "recognizer_set_hash": "75a69ff256d798740778ff9b043b3f6e8e3662f10a331784c3a3b9986ee54c23",
+      "overall_recall": 0.9533333333333334
+    }
+  ],
+  "reversible_tokens_released": [],
+  "subject_key_naming_key_identifier": null,
+  "started_at": "2026-12-02T11:06:24.873530Z",
+  "finished_at": "2026-12-02T11:06:26.107395Z"
+}

@@ -1,0 +1,82 @@
+# Same one-level-ladder shape as domains/insurance/policy.yaml -- proves
+# the same resolver/registry handles a different vocabulary with zero
+# code changes, matching classify/'s domain-agnosticism proof.
+version: 1
+domain: hr
+rules:
+  employee_id_exact:
+    levels:
+      - action: pseudonymise
+        config: { token_length: 16 }
+  dob_exact:
+    levels:
+      - action: generalise_age
+        config: { band_size: 5, max_plausible_age: 120 }
+  salary_regex:
+    levels:
+      - action: generalise_numeric_band
+        config: { breaks: [30000, 60000, 90000, 120000, 150000] }
+  department_exact:
+    # Same reasoning as insurance's categorical fields (gender, occupation):
+    # no Phase 1 transform exists for a categorical quasi-identifier.
+    levels:
+      - action: suppress_column
+  notes_free_text_exact:
+    # threshold 0.4, not the initially-assumed 0.5: scripts/
+    # sweep_redaction_thresholds.py measured 0.4 dominating 0.5 on BOTH
+    # recall (0.953 vs 0.873) and precision (0.663 vs 0.642) for this
+    # model/corpus (tests/fixtures/redaction_benchmarks.json) -- a
+    # measured choice, not the round-number default. model_name/
+    # model_version are omitted, taking transforms/redact.py's pinned
+    # DEFAULT_MODEL_NAME/VERSION -- the same defaults policy/validator.py's
+    # min_redaction_recall check assumes when a level doesn't declare them.
+    levels:
+      - action: redact_free_text
+        config: { threshold: 0.4 }
+
+category_fallback:
+  direct_identifier:
+    levels: [{ action: suppress_column }]
+  quasi_identifier:
+    levels: [{ action: suppress_column }]
+  sensitive_attribute:
+    levels: [{ action: suppress_column }]
+  free_text:
+    levels: [{ action: suppress_column }]
+  special_category:
+    # GDPR Art. 9 default -- suppress. Required by TransformConfig's
+    # completeness validator now that Category.SPECIAL_CATEGORY exists
+    # (Phase 2 Step 2); no rule in this pack currently classifies a field
+    # special_category.
+    levels: [{ action: suppress_column }]
+  non_sensitive:
+    levels: [{ action: passthrough }]
+  unclassified:
+    levels: [{ action: suppress_column }]
+
+suppress_rare:
+  k: 5
+  strategy: drop
+  # department has no Phase 1 transform (suppress_column'd above), so HR's
+  # k-anonymity grouping is on age-band alone. With 24 rows over a wide DOB
+  # range in 5-year bands, this is expected to suppress some rows in the
+  # golden demo -- not a bug, see docs/adr/0008.
+  quasi_id_rules: [dob_exact]
+
+validation:
+  checks:
+    k_anonymity: { enabled: true, weight: 0.4 }
+    uniqueness: { enabled: true, weight: 0.3 }
+    prosecutor_risk: { enabled: true, weight: 0.2 }
+    marketer_risk: { enabled: true, weight: 0.1 }
+    journalist_risk: { enabled: false }
+  thresholds:
+    medium: 0.25
+    high: 0.50
+    critical: 0.75
+  # PHASE_4_PLAN.md section 0.1/6.2: measured overall recall for this
+  # (model, threshold, recognizer_set_hash) is 0.953 (tests/fixtures/
+  # redaction_benchmarks.json) -- 0.85 leaves real margin rather than
+  # floor-hugging the measured value, so a small model/corpus drift
+  # doesn't immediately block releases on a rounding difference.
+  min_redaction_recall: 0.85

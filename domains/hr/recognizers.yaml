@@ -1,0 +1,16 @@
+# Structured-identifier recognizer for HR's free-text column
+# (PHASE_4_PLAN.md section 2.3). Format verified against
+# scripts/generate_golden_dataset.py's synthetic generator: employee_id
+# "EMP-#####" (five digits, zero-padding not guaranteed).
+version: 1
+domain: hr
+recognizers:
+  - entity: EMPLOYEE_ID
+    patterns:
+      - name: employee_id_format
+        regex: '\bEMP-[0-9]{5}\b'
+        score: 0.9
+    context:
+      - employee
+      - employee id
+      - staff

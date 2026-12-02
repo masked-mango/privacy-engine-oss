@@ -1,0 +1,53 @@
+{
+  "family": "privacy-engine-api",
+  "requiresCompatibilities": ["FARGATE"],
+  "networkMode": "awsvpc",
+  "cpu": "1024",
+  "memory": "3072",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/privacy-engine-ecs-execution-role",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/privacy-engine-ecs-task-role",
+  "runtimePlatform": {
+    "cpuArchitecture": "ARM64",
+    "operatingSystemFamily": "LINUX"
+  },
+  "containerDefinitions": [
+    {
+      "name": "privacy-engine-api",
+      "image": "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/privacy-engine:<TAG>",
+      "essential": true,
+      "portMappings": [
+        { "containerPort": 8000, "protocol": "tcp" }
+      ],
+      "readonlyRootFilesystem": false,
+      "environment": [
+        { "name": "PRIVACY_ENGINE_API_JOBS_ROOT", "value": "/app/jobs" },
+        { "name": "PRIVACY_ENGINE_API_AUDIT_LOG_PATH", "value": "/app/audit/audit.jsonl" }
+      ],
+      "secrets": [
+        { "name": "PRIVACY_ENGINE_API_KEY__RUNNER", "valueFrom": "arn:aws:secretsmanager:<REGION>:<ACCOUNT_ID>:secret:privacy-engine/api-key-runner" },
+        { "name": "PRIVACY_ENGINE_API_KEY__AUDITOR", "valueFrom": "arn:aws:secretsmanager:<REGION>:<ACCOUNT_ID>:secret:privacy-engine/api-key-auditor" },
+        { "name": "PRIVACY_ENGINE_HMAC_KEY__INSURANCE", "valueFrom": "arn:aws:secretsmanager:<REGION>:<ACCOUNT_ID>:secret:privacy-engine/hmac-key-insurance" },
+        { "name": "PRIVACY_ENGINE_HMAC_KEY__HR", "valueFrom": "arn:aws:secretsmanager:<REGION>:<ACCOUNT_ID>:secret:privacy-engine/hmac-key-hr" },
+        { "name": "PRIVACY_ENGINE_HMAC_KEY__HEALTHCARE", "valueFrom": "arn:aws:secretsmanager:<REGION>:<ACCOUNT_ID>:secret:privacy-engine/hmac-key-healthcare" }
+      ],
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "python3 -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health',timeout=3).status==200 else 1)\""
+        ],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 15
+      },
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/privacy-engine-api",
+          "awslogs-region": "<REGION>",
+          "awslogs-stream-prefix": "api"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,508 @@
+[
+  {
+    "pack": "insurance",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.3,
+    "recognizer_set_hash": "75a69ff256d798740778ff9b043b3f6e8e3662f10a331784c3a3b9986ee54c23",
+    "overall": {
+      "recall": 0.9533333333333334,
+      "precision": 0.6634146341463415
+    },
+    "per_entity": {
+      "DATE_TIME": {
+        "precision": 0.0
+      },
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.7777777777777778,
+        "precision": 0.7368421052631579
+      },
+      "ORGANIZATION": {
+        "recall": 0.9722222222222222,
+        "precision": 0.775
+      },
+      "PERSON": {
+        "recall": 0.9666666666666667,
+        "precision": 0.9322033898305084
+      },
+      "PHONE_NUMBER": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "URL": {
+        "precision": 0.0
+      }
+    }
+  },
+  {
+    "pack": "insurance",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.4,
+    "recognizer_set_hash": "75a69ff256d798740778ff9b043b3f6e8e3662f10a331784c3a3b9986ee54c23",
+    "overall": {
+      "recall": 0.9533333333333334,
+      "precision": 0.6634146341463415
+    },
+    "per_entity": {
+      "DATE_TIME": {
+        "precision": 0.0
+      },
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.7777777777777778,
+        "precision": 0.7368421052631579
+      },
+      "ORGANIZATION": {
+        "recall": 0.9722222222222222,
+        "precision": 0.775
+      },
+      "PERSON": {
+        "recall": 0.9666666666666667,
+        "precision": 0.9322033898305084
+      },
+      "PHONE_NUMBER": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "URL": {
+        "precision": 0.0
+      }
+    }
+  },
+  {
+    "pack": "insurance",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.5,
+    "recognizer_set_hash": "75a69ff256d798740778ff9b043b3f6e8e3662f10a331784c3a3b9986ee54c23",
+    "overall": {
+      "recall": 0.8733333333333333,
+      "precision": 0.6424870466321243
+    },
+    "per_entity": {
+      "DATE_TIME": {
+        "precision": 0.0
+      },
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.7777777777777778,
+        "precision": 0.7368421052631579
+      },
+      "ORGANIZATION": {
+        "recall": 0.9722222222222222,
+        "precision": 0.775
+      },
+      "PERSON": {
+        "recall": 0.9666666666666667,
+        "precision": 0.9322033898305084
+      },
+      "PHONE_NUMBER": {
+        "recall": 0.3333333333333333,
+        "precision": 1.0
+      },
+      "URL": {
+        "precision": 0.0
+      }
+    }
+  },
+  {
+    "pack": "insurance",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.6,
+    "recognizer_set_hash": "75a69ff256d798740778ff9b043b3f6e8e3662f10a331784c3a3b9986ee54c23",
+    "overall": {
+      "recall": 0.8733333333333333,
+      "precision": 0.7560975609756098
+    },
+    "per_entity": {
+      "DATE_TIME": {
+        "precision": 0.0
+      },
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.7777777777777778,
+        "precision": 0.7368421052631579
+      },
+      "ORGANIZATION": {
+        "recall": 0.9722222222222222,
+        "precision": 0.775
+      },
+      "PERSON": {
+        "recall": 0.9666666666666667,
+        "precision": 0.9322033898305084
+      },
+      "PHONE_NUMBER": {
+        "recall": 0.3333333333333333,
+        "precision": 1.0
+      }
+    }
+  },
+  {
+    "pack": "insurance",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.7,
+    "recognizer_set_hash": "75a69ff256d798740778ff9b043b3f6e8e3662f10a331784c3a3b9986ee54c23",
+    "overall": {
+      "recall": 0.8733333333333333,
+      "precision": 0.7560975609756098
+    },
+    "per_entity": {
+      "DATE_TIME": {
+        "precision": 0.0
+      },
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.7777777777777778,
+        "precision": 0.7368421052631579
+      },
+      "ORGANIZATION": {
+        "recall": 0.9722222222222222,
+        "precision": 0.775
+      },
+      "PERSON": {
+        "recall": 0.9666666666666667,
+        "precision": 0.9322033898305084
+      },
+      "PHONE_NUMBER": {
+        "recall": 0.3333333333333333,
+        "precision": 1.0
+      }
+    }
+  },
+  {
+    "pack": "insurance",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.8,
+    "recognizer_set_hash": "75a69ff256d798740778ff9b043b3f6e8e3662f10a331784c3a3b9986ee54c23",
+    "overall": {
+      "recall": 0.8333333333333334,
+      "precision": 0.7468354430379747
+    },
+    "per_entity": {
+      "DATE_TIME": {
+        "precision": 0.0
+      },
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.7777777777777778,
+        "precision": 0.7368421052631579
+      },
+      "ORGANIZATION": {
+        "recall": 0.9722222222222222,
+        "precision": 0.775
+      },
+      "PERSON": {
+        "recall": 0.9666666666666667,
+        "precision": 0.9322033898305084
+      },
+      "PHONE_NUMBER": {
+        "recall": 0.0
+      }
+    }
+  },
+  {
+    "pack": "insurance",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.9,
+    "recognizer_set_hash": "75a69ff256d798740778ff9b043b3f6e8e3662f10a331784c3a3b9986ee54c23",
+    "overall": {
+      "recall": 0.12,
+      "precision": 1.0
+    },
+    "per_entity": {
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.0
+      },
+      "ORGANIZATION": {
+        "recall": 0.0
+      },
+      "PERSON": {
+        "recall": 0.0
+      },
+      "PHONE_NUMBER": {
+        "recall": 0.0
+      }
+    }
+  },
+  {
+    "pack": "hr",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.3,
+    "recognizer_set_hash": "c7d53e824ec15cc5157d101c294b2c68a51c9bc7ad6cb3df78232058abaf3ada",
+    "overall": {
+      "recall": 0.9533333333333334,
+      "precision": 0.6634146341463415
+    },
+    "per_entity": {
+      "DATE_TIME": {
+        "precision": 0.0
+      },
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.7777777777777778,
+        "precision": 0.7368421052631579
+      },
+      "ORGANIZATION": {
+        "recall": 0.9722222222222222,
+        "precision": 0.775
+      },
+      "PERSON": {
+        "recall": 0.9666666666666667,
+        "precision": 0.9322033898305084
+      },
+      "PHONE_NUMBER": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "URL": {
+        "precision": 0.0
+      }
+    }
+  },
+  {
+    "pack": "hr",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.4,
+    "recognizer_set_hash": "c7d53e824ec15cc5157d101c294b2c68a51c9bc7ad6cb3df78232058abaf3ada",
+    "overall": {
+      "recall": 0.9533333333333334,
+      "precision": 0.6634146341463415
+    },
+    "per_entity": {
+      "DATE_TIME": {
+        "precision": 0.0
+      },
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.7777777777777778,
+        "precision": 0.7368421052631579
+      },
+      "ORGANIZATION": {
+        "recall": 0.9722222222222222,
+        "precision": 0.775
+      },
+      "PERSON": {
+        "recall": 0.9666666666666667,
+        "precision": 0.9322033898305084
+      },
+      "PHONE_NUMBER": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "URL": {
+        "precision": 0.0
+      }
+    }
+  },
+  {
+    "pack": "hr",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.5,
+    "recognizer_set_hash": "c7d53e824ec15cc5157d101c294b2c68a51c9bc7ad6cb3df78232058abaf3ada",
+    "overall": {
+      "recall": 0.8733333333333333,
+      "precision": 0.6424870466321243
+    },
+    "per_entity": {
+      "DATE_TIME": {
+        "precision": 0.0
+      },
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.7777777777777778,
+        "precision": 0.7368421052631579
+      },
+      "ORGANIZATION": {
+        "recall": 0.9722222222222222,
+        "precision": 0.775
+      },
+      "PERSON": {
+        "recall": 0.9666666666666667,
+        "precision": 0.9322033898305084
+      },
+      "PHONE_NUMBER": {
+        "recall": 0.3333333333333333,
+        "precision": 1.0
+      },
+      "URL": {
+        "precision": 0.0
+      }
+    }
+  },
+  {
+    "pack": "hr",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.6,
+    "recognizer_set_hash": "c7d53e824ec15cc5157d101c294b2c68a51c9bc7ad6cb3df78232058abaf3ada",
+    "overall": {
+      "recall": 0.8733333333333333,
+      "precision": 0.7560975609756098
+    },
+    "per_entity": {
+      "DATE_TIME": {
+        "precision": 0.0
+      },
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.7777777777777778,
+        "precision": 0.7368421052631579
+      },
+      "ORGANIZATION": {
+        "recall": 0.9722222222222222,
+        "precision": 0.775
+      },
+      "PERSON": {
+        "recall": 0.9666666666666667,
+        "precision": 0.9322033898305084
+      },
+      "PHONE_NUMBER": {
+        "recall": 0.3333333333333333,
+        "precision": 1.0
+      }
+    }
+  },
+  {
+    "pack": "hr",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.7,
+    "recognizer_set_hash": "c7d53e824ec15cc5157d101c294b2c68a51c9bc7ad6cb3df78232058abaf3ada",
+    "overall": {
+      "recall": 0.8733333333333333,
+      "precision": 0.7560975609756098
+    },
+    "per_entity": {
+      "DATE_TIME": {
+        "precision": 0.0
+      },
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.7777777777777778,
+        "precision": 0.7368421052631579
+      },
+      "ORGANIZATION": {
+        "recall": 0.9722222222222222,
+        "precision": 0.775
+      },
+      "PERSON": {
+        "recall": 0.9666666666666667,
+        "precision": 0.9322033898305084
+      },
+      "PHONE_NUMBER": {
+        "recall": 0.3333333333333333,
+        "precision": 1.0
+      }
+    }
+  },
+  {
+    "pack": "hr",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.8,
+    "recognizer_set_hash": "c7d53e824ec15cc5157d101c294b2c68a51c9bc7ad6cb3df78232058abaf3ada",
+    "overall": {
+      "recall": 0.8333333333333334,
+      "precision": 0.7468354430379747
+    },
+    "per_entity": {
+      "DATE_TIME": {
+        "precision": 0.0
+      },
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.7777777777777778,
+        "precision": 0.7368421052631579
+      },
+      "ORGANIZATION": {
+        "recall": 0.9722222222222222,
+        "precision": 0.775
+      },
+      "PERSON": {
+        "recall": 0.9666666666666667,
+        "precision": 0.9322033898305084
+      },
+      "PHONE_NUMBER": {
+        "recall": 0.0
+      }
+    }
+  },
+  {
+    "pack": "hr",
+    "model_name": "en_core_web_sm",
+    "model_version": "3.8.0",
+    "threshold": 0.9,
+    "recognizer_set_hash": "c7d53e824ec15cc5157d101c294b2c68a51c9bc7ad6cb3df78232058abaf3ada",
+    "overall": {
+      "recall": 0.12,
+      "precision": 1.0
+    },
+    "per_entity": {
+      "EMAIL_ADDRESS": {
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "LOCATION": {
+        "recall": 0.0
+      },
+      "ORGANIZATION": {
+        "recall": 0.0
+      },
+      "PERSON": {
+        "recall": 0.0
+      },
+      "PHONE_NUMBER": {
+        "recall": 0.0
+      }
+    }
+  }
+]
