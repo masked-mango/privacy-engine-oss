@@ -604,8 +604,8 @@ def _run_pipeline(
 
     # Decision 14 (PHASE_3_PLAN.md section 5.4): recorded, never scored --
     # every check above measures quasi-identifier linkage only, so a
-    # released direct identifier (e.g. insurance's confirmed raw
-    # ssn_exact passthrough) would otherwise be invisible to the gate
+    # released direct identifier (e.g. a national ID a policy
+    # routes to passthrough) would otherwise be invisible to the gate
     # entirely. output_allowlist is already folded in here, since a
     # field forced to suppress_column by the allowlist has that as its
     # resolved_actions entry.

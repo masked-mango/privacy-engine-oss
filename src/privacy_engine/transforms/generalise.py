@@ -307,9 +307,12 @@ def generalise_structured_code(
 
 
 def _generalise_structured_code_exprs(
-    column: str, *, format: StructuredCodeFormat, level: str
+    column: str, *, format: StructuredCodeFormat, level: str, from_integer: bool = False
 ) -> tuple[pl.Expr, pl.Expr]:
-    normalised = pl.col(column)
+    # A reader infers an integer dtype for an all-digit code column. The
+    # conversion is explicit, and a code that lost a leading zero that way
+    # then fails the format pattern and is quarantined, never truncated.
+    normalised = pl.col(column).cast(pl.String) if from_integer else pl.col(column)
     if format.normalise.collapse_whitespace:
         normalised = normalised.str.replace_all(r"\s+", " ").str.strip_chars()
     if format.normalise.upper:
@@ -363,10 +366,14 @@ class GeneraliseStructuredCodeTransform:
         if level not in fmt.levels:
             raise ValueError(f"level {level!r} not defined for format {format_name!r}")
 
+        schema = data.collect_schema()
         exprs: list[pl.Expr] = []
         for c in classifications:
             value_expr, reason_expr = _generalise_structured_code_exprs(
-                c.field_name, format=fmt, level=level
+                c.field_name,
+                format=fmt,
+                level=level,
+                from_integer=schema[c.field_name].is_integer(),
             )
             exprs.append(value_expr.alias(c.field_name))
             exprs.append(reason_expr.alias(quarantine_column_name(c.field_name)))

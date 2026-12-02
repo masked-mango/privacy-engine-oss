@@ -146,6 +146,32 @@ def test_generalise_structured_code_apply_matches_scalar_oracle() -> None:
     assert reasons == [None, None, "malformed_structured_code", None]
 
 
+def test_generalise_structured_code_accepts_a_code_read_as_an_integer() -> None:
+    """A CSV column of all-digit codes is inferred as an integer dtype."""
+    frame = pl.DataFrame({"code": [110001, None, 12]}, schema={"code": pl.Int64}).lazy()
+    result = (
+        GeneraliseStructuredCodeTransform()
+        .apply(
+            frame,
+            classifications=[_classification("code")],
+            config={
+                "format": "in_pin",
+                "level": "sorting_district",
+                "identifiers": load_identifiers(
+                    REPO_ROOT / "domains" / "_base" / "identifiers.yaml"
+                ),
+            },
+        )
+        .collect()
+    )
+    assert result["code"].to_list() == ["110", None, None]
+    assert result[quarantine_column_name("code")].to_list() == [
+        None,
+        None,
+        "malformed_structured_code",
+    ]
+
+
 def test_generalise_structured_code_rejects_unknown_format() -> None:
     identifiers = load_identifiers(REPO_ROOT / "domains" / "_base" / "identifiers.yaml")
     frame = pl.DataFrame({"postcode": ["SW1A 1AA"]}).lazy()

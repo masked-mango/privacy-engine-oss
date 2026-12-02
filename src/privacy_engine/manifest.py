@@ -193,8 +193,8 @@ class RunManifest(BaseModel):
     PLAN.md section 5.4; reversible_encrypt added to the protecting set in
     Phase 5, docs/adr/0027 -- its output is Vault ciphertext, not
     cleartext). Every check in this phase measures quasi-identifier
-    linkage risk only; a released direct identifier (insurance's
-    confirmed raw ssn_exact passthrough is the worked example) would
+    linkage risk only; a released direct identifier (for
+    example a national ID a policy routes to passthrough) would
     otherwise be invisible to the composite score entirely. Sorted; empty
     when none."""
     free_text_columns_released: list[str] = []

@@ -1,0 +1,41 @@
+# Fabricated test data. Identifier shapes are chosen so they cannot belong to
+# anyone: Aadhaar numbers never start with 0 or 1, "X" is not a PAN holder
+# type, and Indian mobile numbers start with 6-9. Keep it that way.
+version: 1
+locale: en_IN
+row_count: 1000
+seed: 20261202
+fields:
+  customer_id:
+    provider: bothify
+    params: { text: "CUST-######" }
+  full_name:
+    provider: name
+  aadhaar_number:
+    provider: bothify
+    params: { text: "1###########" }
+  pan_number:
+    provider: bothify
+    params: { text: "???X?####?", letters: "ABCDEFGHIJKLMNOPQRSTUVWXYZ" }
+  mobile_number:
+    provider: bothify
+    params: { text: "5#########" }
+  email:
+    provider: safe_email
+  date_of_birth:
+    provider: date_of_birth
+    params: { minimum_age: 21, maximum_age: 70 }
+  pin_code:
+    # A small pool, so groups are large enough to be meaningful.
+    provider: random_element
+    params:
+      elements: ["110001", "110017", "400001", "400050", "560001", "560034", "600001", "600020"]
+  gender:
+    provider: random_element
+    params: { elements: ["female", "male", "other"] }
+  annual_income:
+    provider: random_int
+    params: { min: 150000, max: 2500000 }
+  account_status:
+    provider: random_element
+    params: { elements: ["active", "dormant", "closed"] }

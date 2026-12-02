@@ -1,0 +1,61 @@
+# Example choices. Review them against your own purpose before using them.
+version: 1
+domain: india_customer
+rules:
+  customer_id_exact:
+    levels: [{ action: pseudonymise, config: { token_length: 16 } }]
+  name_regex:
+    levels: [{ action: pseudonymise, config: { token_length: 16 } }]
+  aadhaar_regex:
+    # Removed, not tokenised: keep it out unless you have a specific, lawful
+    # need to link on it. To tokenise instead, use the pan_regex line below.
+    levels: [{ action: suppress_column }]
+  pan_regex:
+    levels: [{ action: pseudonymise, config: { token_length: 16 } }]
+  mobile_regex:
+    levels: [{ action: pseudonymise, config: { token_length: 16 } }]
+  email_exact:
+    levels: [{ action: suppress_column }]
+  dob_exact:
+    levels: [{ action: generalise_age, config: { band_size: 10, max_plausible_age: 120 } }]
+  pin_regex:
+    levels:
+      - action: generalise_structured_code
+        config: { format: in_pin, level: sorting_district }
+  gender_exact:
+    levels: [{ action: suppress_column }]
+  income_regex:
+    levels:
+      - action: generalise_numeric_band
+        config: { breaks: [0, 300000, 700000, 1000000, 1500000] }
+  notes_regex:
+    # Removed on purpose. Redaction was measured on Indian text and missed
+    # too many names (name recall 0.79, overall 0.73): docs/adr/0049.
+    levels: [{ action: suppress_column }]
+  account_status_exact:
+    levels: [{ action: passthrough }]
+
+category_fallback:
+  direct_identifier:   { levels: [{ action: suppress_column }] }
+  quasi_identifier:    { levels: [{ action: suppress_column }] }
+  sensitive_attribute: { levels: [{ action: suppress_column }] }
+  free_text:           { levels: [{ action: suppress_column }] }
+  special_category:    { levels: [{ action: suppress_column }] }
+  non_sensitive:       { levels: [{ action: passthrough }] }
+  unclassified:        { levels: [{ action: suppress_column }] }
+
+suppress_rare:
+  k: 5
+  strategy: drop
+  quasi_id_rules: [dob_exact, pin_regex]
+
+validation:
+  l: 2
+  checks:
+    k_anonymity:     { enabled: true, weight: 0.3 }
+    uniqueness:      { enabled: true, weight: 0.2 }
+    prosecutor_risk: { enabled: true, weight: 0.2 }
+    marketer_risk:   { enabled: true, weight: 0.1 }
+    l_diversity:     { enabled: true, weight: 0.2 }
+    journalist_risk: { enabled: false }
+  thresholds: { medium: 0.25, high: 0.50, critical: 0.75 }

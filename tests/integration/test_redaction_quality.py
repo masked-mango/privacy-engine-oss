@@ -74,7 +74,7 @@ false-positive generator, not a real leakage signal."""
 # healthcare included on purpose (see module docstring): it has no
 # recognizers.yaml, so it exercises NER alone, same as any pack before
 # Step 4 added recognizers.yaml at all.
-_PACKS = ["insurance", "hr", "healthcare"]
+_PACKS = ["insurance", "hr", "healthcare", "india_customer"]
 
 
 def _load_corpus() -> list[dict[str, object]]:

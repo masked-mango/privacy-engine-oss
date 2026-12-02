@@ -1,0 +1,76 @@
+# Example pack for Indian customer records. Data, not code.
+# An example to adapt, not a statement of what any law requires.
+version: 1
+domain: india_customer
+rules:
+  - id: customer_id_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "customer_id"
+    description: "Internal customer number"
+
+  - id: name_regex
+    category: direct_identifier
+    match_type: regex
+    pattern: "^(full_name|customer_name|first_name|last_name)$"
+    description: "Personal name"
+
+  - id: aadhaar_regex
+    category: direct_identifier
+    match_type: regex
+    pattern: "^(aadhaar|aadhar)(_?(number|no))?$"
+    description: "Aadhaar number"
+
+  - id: pan_regex
+    category: direct_identifier
+    match_type: regex
+    pattern: "^pan(_?(number|no|card))?$"
+    description: "Permanent Account Number"
+
+  - id: mobile_regex
+    category: direct_identifier
+    match_type: regex
+    pattern: "^(mobile|phone)(_?(number|no))?$"
+    description: "Mobile number"
+
+  - id: email_exact
+    category: direct_identifier
+    match_type: exact
+    pattern: "email"
+    description: "Email address"
+
+  - id: dob_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "date_of_birth"
+    description: "Date of birth"
+
+  - id: pin_regex
+    category: quasi_identifier
+    match_type: regex
+    pattern: "^(pin|pin_?code)$"
+    description: "Postal PIN code"
+
+  - id: gender_exact
+    category: quasi_identifier
+    match_type: exact
+    pattern: "gender"
+    description: "Gender"
+
+  - id: income_regex
+    category: sensitive_attribute
+    match_type: regex
+    pattern: "^(annual_income|income)$"
+    description: "Income"
+
+  - id: notes_regex
+    category: free_text
+    match_type: regex
+    pattern: "^(notes|remarks|comments)$"
+    description: "Free text"
+
+  - id: account_status_exact
+    category: non_sensitive
+    match_type: exact
+    pattern: "account_status"
+    description: "Account state"

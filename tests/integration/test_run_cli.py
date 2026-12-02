@@ -346,54 +346,36 @@ def test_journalist_risk_estimator_assumptions_appear_in_json_manifest_and_cli_s
     )
 
 
-# --- Phase 3: decision 14, against insurance's REAL ssn_exact config -------
+# --- insurance's REAL ssn_exact config: tokenised, never released raw -------
 
 
-def test_real_insurance_ssn_exact_is_recorded_not_scored(tmp_path: Path) -> None:
-    """PHASE_3_PLAN.md section 9.2 (decision 14): run against insurance's
-    real, confirmed ssn_exact -> passthrough decision (domains/insurance/
-    policy.yaml), not a synthetic pack, so this breaks if that decision
-    is ever quietly reversed. Asserts BOTH that a released direct
-    identifier is recorded, and that it plays no part in the composite
-    score (recorded, never scored)."""
+def test_real_insurance_ssn_is_tokenised_not_released_raw(tmp_path: Path) -> None:
+    """Runs against insurance's real policy.yaml, not a synthetic pack, so
+    this breaks if ssn_exact is ever changed back to passthrough. (That a
+    released direct identifier is recorded but not scored is covered with a
+    synthetic pack in tests/unit/test_orchestrator.py.)"""
     os.environ["PRIVACY_ENGINE_HMAC_KEY__INSURANCE"] = TEST_KEY
     base_csv = pl.read_csv(FIXTURES_DIR / "golden_insurance.csv")
+    raw_ssns = [f"{100 + i:03d}-45-6789" for i in range(base_csv.height)]
+    input_path = tmp_path / "with_ssn.csv"
+    base_csv.with_columns(pl.Series("ssn", raw_ssns)).write_csv(input_path)
 
-    with_ssn = base_csv.with_columns(
-        pl.Series("ssn", [f"{100 + i:03d}-45-6789" for i in range(base_csv.height)])
-    )
-    with_ssn_path = tmp_path / "with_ssn.csv"
-    with_ssn.write_csv(with_ssn_path)
-
-    without_ssn_path = tmp_path / "without_ssn.csv"
-    base_csv.write_csv(without_ssn_path)
-
-    output_with = tmp_path / "with.parquet"
-    manifest_with = tmp_path / "with.manifest.json"
-    exit_with, _ = _invoke_run(
+    output_path = tmp_path / "out.parquet"
+    manifest_path = tmp_path / "out.manifest.json"
+    exit_code, _ = _invoke_run(
         **{
-            "input-path": str(with_ssn_path),
-            "output-path": str(output_with),
-            "manifest-path": str(manifest_with),
-        }
-    )
-    output_without = tmp_path / "without.parquet"
-    manifest_without = tmp_path / "without.manifest.json"
-    exit_without, _ = _invoke_run(
-        **{
-            "input-path": str(without_ssn_path),
-            "output-path": str(output_without),
-            "manifest-path": str(manifest_without),
+            "input-path": str(input_path),
+            "output-path": str(output_path),
+            "manifest-path": str(manifest_path),
         }
     )
 
-    assert exit_with == 0
-    assert exit_without == 0
-
-    with_manifest = json.loads(manifest_with.read_text())
-    without_manifest = json.loads(manifest_without.read_text())
-
-    assert with_manifest["direct_identifiers_released"] == ["ssn"]
-    assert without_manifest["direct_identifiers_released"] == []
-    # Recorded, never scored -- the composite must be identical either way.
-    assert with_manifest["composite_score"] == without_manifest["composite_score"]
+    assert exit_code == 0
+    manifest = json.loads(manifest_path.read_text())
+    assert manifest["direct_identifiers_released"] == []
+    written = pl.read_parquet(output_path)["ssn"].to_list()
+    assert written
+    assert not set(written) & set(raw_ssns)
+    assert all(len(token) == 16 for token in written)
+    manifest_text = manifest_path.read_text()
+    assert not any(ssn in manifest_text for ssn in raw_ssns)

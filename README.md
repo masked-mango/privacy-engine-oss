@@ -10,19 +10,25 @@ is too high**.
 > **Pseudonymised data is not anonymous.** It is still personal data under UK/EU GDPR.
 > This tool helps you reduce and measure risk. It does not make you compliant by itself.
 
-**Contents:** [How it works](#how-it-works) · [Install](#install) ·
-[First run](#first-run-five-minutes) · [Your own data](#tutorial-describe-your-own-data) ·
-[Watch the gate block](#watch-the-gate-block-a-release) · [Concepts](#concepts) ·
-[Other ways to run it](#other-ways-to-run-it) · [Troubleshooting](#troubleshooting) ·
-[Limitations](#what-it-does-not-do)
+| I want to | Go to |
+|---|---|
+| Try it | [Install](#install), then [First run](#first-run-five-minutes) |
+| Use my own data | [Tutorial](#tutorial-describe-your-own-data) |
+| Understand the terms | [Concepts](#concepts) |
+| Run it as a service | [Other ways to run it](#other-ways-to-run-it) |
+| Fix a problem | [Troubleshooting](#troubleshooting) |
 
 ## How it works
 
-```
- read ──▶ classify ──▶ transform ──▶ suppress rare rows ──▶ measure risk ──▶ gate
-           (taxonomy)    (policy)                                             │
-                                                      low/medium: data + manifest
-                                                   high/critical: manifest only
+```mermaid
+flowchart TD
+    A[Read data] --> B[Classify columns<br/><i>taxonomy</i>]
+    B --> C[Transform<br/><i>policy</i>]
+    C --> D[Suppress rare rows]
+    D --> E[Measure risk]
+    E --> F{Risk gate}
+    F -->|low or medium| G[Data + manifest]
+    F -->|high or critical| H[Manifest only]
 ```
 
 | You provide | What it says |
@@ -30,7 +36,8 @@ is too high**.
 | `domains/<name>/taxonomy.yaml` | What each column **is** (identifier, quasi-identifier, ...) |
 | `domains/<name>/policy.yaml` | What to **do** about it, and how much risk is acceptable |
 
-That pair is a **domain pack**. Packs for `insurance`, `hr` and `healthcare` are included.
+That pair is a **domain pack**. Packs for `insurance`, `hr`, `healthcare` and
+[`india_customer`](#indian-customer-data) are included.
 Adding your own needs no Python.
 
 Anything the engine does not recognise is removed, not passed through.
@@ -263,6 +270,46 @@ output: NOT WRITTEN -- gate decision is BLOCK
 Exact birth dates make almost every row unique, so no data file is written. Only the
 manifest appears, so the refusal is on record. (`ok` means the check ran, not that the
 result was good.) Undo your three changes before continuing.
+
+## Indian customer data
+
+`domains/india_customer` is an example pack for names, Aadhaar, PAN, mobile numbers, PIN
+codes and income. Try it with fabricated data:
+
+```bash
+poetry run privacy-engine generate-synthetic --domain-pack india_customer --output-path /tmp/india.csv
+export PRIVACY_ENGINE_HMAC_KEY__INDIA_CUSTOMER="$(openssl rand -hex 32)"
+poetry run privacy-engine run --input-path /tmp/india.csv --domain-pack india_customer --output-path /tmp/india_safe.csv --sink-format csv --reference-date 2026-12-02
+```
+
+| Column | What the example does |
+|---|---|
+| Aadhaar number, email, gender | Removed |
+| Customer ID, name, PAN, mobile | Replaced with keyed tokens |
+| Date of birth | Ten-year age band |
+| PIN code | First three digits (sorting district) |
+| Annual income | Range |
+
+These are example choices, **not** a statement of what the DPDP Act or any other law
+requires. The output is pseudonymised, not anonymous. The Docker image does not include
+this pack.
+
+**Notes columns are removed.** The pack has free-text patterns for Aadhaar, PAN and mobile
+numbers, but the English language model misses too many Indian names to redact safely.
+Fully removed from a synthetic test set of 96 sentences (threshold 0.4):
+
+| Value | Removed |
+|---|---|
+| Aadhaar | 24 of 24 |
+| PAN | 36 of 36 |
+| Mobile | 35 of 36 |
+| Email | 12 of 12 |
+| Names | 70 of 84 |
+
+These are template sentences, so expect worse on real notes.
+
+See [using this in a DPDP programme](docs/guides/dpdp.md) for what the tool helps with and
+what remains your organisation's job.
 
 ## Concepts
 

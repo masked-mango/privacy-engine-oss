@@ -1,9 +1,9 @@
 {
-  "run_id": "874bfa23-76fc-4f18-988a-87d279351776",
+  "run_id": "b06fc849-1f77-4f82-a310-e3daa07a460b",
   "pipeline_version": "5",
   "domain_pack": "insurance",
   "domain_pack_version": 1,
-  "policy_version": 1,
+  "policy_version": 2,
   "key_identifier": "PRIVACY_ENGINE_HMAC_KEY__INSURANCE",
   "key_version": "v1",
   "input_source": "tests/fixtures/golden_insurance.csv",
@@ -348,6 +348,6 @@
   ],
   "reversible_tokens_released": [],
   "subject_key_naming_key_identifier": null,
-  "started_at": "2026-12-02T11:06:24.873530Z",
-  "finished_at": "2026-12-02T11:06:26.107395Z"
+  "started_at": "2026-12-02T12:00:30.079906Z",
+  "finished_at": "2026-12-02T12:00:31.364842Z"
 }

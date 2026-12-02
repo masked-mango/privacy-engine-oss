@@ -33,6 +33,9 @@ BANNED_TERMS = [
     "diagnosis",
     "medication",
     "blood_type",
+    "aadhaar",
+    "aadhar",
+    "pan_number",
 ]
 
 SCANNED_DIRS = [

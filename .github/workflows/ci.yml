@@ -1,17 +1,6 @@
-# PHASE_6_PLAN.md section 5 / step 7, docs/adr/0036.
-#
-# NOT YET RUN ON GITHUB ACTIONS -- no `gh` CLI and no push credentials in
-# this environment, so this workflow has never executed on real GitHub
-# infrastructure. Every command it runs HAS been executed for real,
-# locally, against a real Docker engine (Rancher Desktop, docs/adr/0035
-# section 0): ruff/mypy/pytest+coverage all pass, and `docker build
-# --target runtime` + `./scripts/verify_docker_image.sh` both pass,
-# including the shipped CMD actually starting and serving /health and
-# /ready -- so the docker job's own commands are confirmed correct, only
-# their execution on GitHub's runners (network access, gitleaks/trivy
-# action versions resolving, runner resource limits) remains unconfirmed.
-# `git push` from this environment is not possible; the first real
-# Actions run, once this is pushed, is what confirms the rest.
+# Runs on every push and pull request: lint, format check, strict type check,
+# tests with a coverage gate and a secret scan, then (only if those pass) a
+# runtime image build, verification and vulnerability scan (docs/adr/0036).
 
 name: CI
 
@@ -34,9 +23,8 @@ jobs:
           # Matches the Dockerfile's python:3.12.7-slim base exactly
           # (docs/adr/0035) -- CI, the container, and local dev all
           # resolve the same interpreter, the strongest footing for this
-          # project's byte-identity determinism claims (CLAUDE.md
-          # section 4/section 11) to hold across every environment that
-          # runs this code.
+          # project's byte-identity determinism claims to hold across
+          # every environment that runs this code.
           python-version: "3.12.7"
 
       - name: Install Poetry
@@ -61,15 +49,10 @@ jobs:
         # of this workflow ran pytest a second, plain time first, which
         # re-ran every test with zero additional signal; collapsed here.
         #
-        # PHASE_6_PLAN.md section 6.1's command, verbatim -- six packages,
-        # threshold unchanged at 90. "Lowering the threshold is not a way
-        # to pass Step 0" applies equally here: this command is the one
-        # the plan states explicitly so the gate and CI cannot drift:
-        # jobs/ and api/ (added after the plan's own six were named) are
-        # deliberately NOT folded in here -- both are covered by their
-        # own test suites at 98%+ (docs/adr/0033, docs/adr/0034), verified
-        # separately rather than silently expanding a command the plan
-        # states as fixed.
+        # Coverage is gated at 90% over the six packages below; do not lower
+        # the threshold to make a run pass. jobs/ and api/ are not in this
+        # gate and are covered by their own test suites (docs/adr/0033,
+        # docs/adr/0034).
         run: |
           poetry run pytest \
             --cov=src/privacy_engine/classify \
@@ -101,7 +84,7 @@ jobs:
         # provide.
         run: docker build --target runtime -t privacy-engine:ci-runtime .
 
-      - name: Image verification (PHASE_6_PLAN.md section 6.3)
+      - name: Image verification
         # Non-root, no baked secret, spaCy model LABEL present, then the
         # golden pipeline run INSIDE the built image -- docs/adr/0035's
         # four proof points at once.

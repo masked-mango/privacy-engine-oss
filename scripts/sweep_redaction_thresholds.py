@@ -61,14 +61,17 @@ OUTPUT_PATH = REPO_ROOT / "tests" / "fixtures" / "redaction_benchmarks.json"
 
 THRESHOLD_SWEEP = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 
-# (pack name, path to its recognizers.yaml) -- the packs decision 2
-# designates for redact_free_text this phase. Healthcare is deliberately
+INDIA_CORPUS_PATH = REPO_ROOT / "tests" / "fixtures" / "redaction_corpus_india.json"
+
+# (pack name, path to its recognizers.yaml, labelled corpus). Healthcare is deliberately
 # absent: it blocks at the gate regardless (PHASE_4_PLAN.md section 0.3),
 # so it never routes any rule to redact_free_text and needs no benchmark
 # entry.
 _PACKS_TO_BENCHMARK = [
-    ("insurance", REPO_ROOT / "domains" / "insurance" / "recognizers.yaml"),
-    ("hr", REPO_ROOT / "domains" / "hr" / "recognizers.yaml"),
+    ("insurance", REPO_ROOT / "domains" / "insurance" / "recognizers.yaml", CORPUS_PATH),
+    ("hr", REPO_ROOT / "domains" / "hr" / "recognizers.yaml", CORPUS_PATH),
+    # Benchmarked so the numbers are on record; the pack does not enable redaction.
+    ("india_customer", REPO_ROOT / "domains/india_customer/recognizers.yaml", INDIA_CORPUS_PATH),
 ]
 
 
@@ -85,8 +88,8 @@ class _Document(TypedDict):
     spans: list[_Span]
 
 
-def _load_corpus() -> list[_Document]:
-    documents: list[_Document] = json.loads(CORPUS_PATH.read_text())
+def _load_corpus(path: Path) -> list[_Document]:
+    documents: list[_Document] = json.loads(path.read_text())
     return documents
 
 
@@ -165,10 +168,10 @@ def _detections_at_threshold(
 
 
 def sweep() -> list[dict[str, object]]:
-    documents = _load_corpus()
     entries: list[dict[str, object]] = []
 
-    for pack_name, recognizers_path in _PACKS_TO_BENCHMARK:
+    for pack_name, recognizers_path, corpus_path in _PACKS_TO_BENCHMARK:
+        documents = _load_corpus(corpus_path)
         pack_recognizers = load_recognizers(recognizers_path)
         recognizers = pack_recognizers.to_pattern_recognizers() if pack_recognizers else []
         set_hash = recognizer_set_hash(pack_recognizers)

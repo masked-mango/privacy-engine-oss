@@ -51,16 +51,20 @@ def test_salary_and_premium_are_retained_not_banded() -> None:
     assert rule.field_overrides == {}
 
 
-def test_address_city_insurance_type_status_and_ssn_are_explicit_passthrough() -> None:
+def test_address_city_insurance_type_and_status_are_explicit_passthrough() -> None:
     policy = load_policy(REPO_ROOT / "domains" / "insurance" / "policy.yaml")
     for rule_id in (
         "address_exact",
         "city_exact",
         "insurance_type_exact",
         "status_exact",
-        "ssn_exact",
     ):
         assert policy.rules[rule_id].levels[0].action == "passthrough", rule_id
+
+
+def test_real_insurance_pack_pseudonymises_ssn() -> None:
+    policy = load_policy(REPO_ROOT / "domains" / "insurance" / "policy.yaml")
+    assert policy.rules["ssn_exact"].levels[0].action == "pseudonymise"
 
 
 def test_claim_data_direct_identifiers_pseudonymise() -> None:

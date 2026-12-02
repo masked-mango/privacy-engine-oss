@@ -290,7 +290,7 @@ two checks is never mistakable for one over four), and `direct_identifiers_relea
 — output columns carrying `DIRECT_IDENTIFIER` that were not pseudonymised or
 suppressed, recorded because every validation check measures quasi-identifier
 linkage only and would otherwise stay silent about a raw direct identifier release
-(e.g. insurance's confirmed `ssn_exact → passthrough`) — recorded, never scored.
+(e.g. a national ID a policy routes to `passthrough`) — recorded, never scored.
 
 Phase 4 adds: `free_text_columns_released` — output columns whose resolved action is
 `redact_free_text` (empty for a pack that routes nothing to it, still the common

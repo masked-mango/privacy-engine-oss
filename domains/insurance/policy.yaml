@@ -3,7 +3,8 @@
 # here still one-level, the shape supports more (Phase 3 escalation).
 # Renamed from Phase 1's transform_config.yaml (docs/adr/0008/0016) -- the
 # ladder shape survived the rename unchanged.
-version: 1
+# version 2: ssn_exact changed from passthrough to pseudonymise.
+version: 2
 domain: insurance
 rules:
   policy_number_exact:
@@ -99,16 +100,11 @@ rules:
     levels:
       - action: passthrough
   ssn_exact:
-    # CONFIRMED explicit decision (not a default, not an oversight): a
-    # real US Social Security Number is retained RAW, unlike every other
-    # direct_identifier in this pack (policy_number/claim_id/name/email/
-    # phone_number all pseudonymise). The operator was explicitly warned
-    # this defeats anonymisation for this field before confirming. If
-    # this pack's threat model changes, switch this to
-    # `{action: pseudonymise, config: {token_length: 16}}` -- same shape
-    # as every other direct identifier here, no other change needed.
+    # A national identifier, tokenised like the pack's other direct
+    # identifiers. The token is still personal data.
     levels:
-      - action: passthrough
+      - action: pseudonymise
+        config: { token_length: 16 }
   policyholder_name_exact:
     levels:
       - action: pseudonymise
@@ -163,9 +159,8 @@ rules:
       - action: passthrough
   is_fraudulent_exact:
     # CONFIRMED explicit decision: a fraud accusation flag is a
-    # materially sensitive attribute, retained raw anyway. Same pattern
-    # as ssn_exact -- if this pack's threat model changes, this is the
-    # one line to edit.
+    # materially sensitive attribute, retained raw anyway. If this pack's
+    # threat model changes, this is the one line to edit.
     levels:
       - action: passthrough
 

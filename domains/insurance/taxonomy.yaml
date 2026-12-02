@@ -110,11 +110,10 @@ rules:
     case_sensitive: false
     description: "Synthetic surrogate key, not a real-world identifier"
 
-  # The five rules below (address/city/insurance_type/status/ssn) route
-  # to explicit passthrough in transform_config.yaml -- a confirmed,
+  # Four of the rules below (address/city/insurance_type/status) route
+  # to explicit passthrough in policy.yaml -- a confirmed,
   # deliberate product decision, not a gap. Classification itself is
-  # still accurate (ssn is direct_identifier, address/city are
-  # quasi_identifier) so the manifest honestly records what category of
+  # still accurate (address/city are quasi_identifier) so the manifest honestly records what category of
   # data was retained raw, even though the routed action doesn't act on
   # that category the way it normally would.
 
@@ -152,10 +151,8 @@ rules:
     pattern: "ssn"
     case_sensitive: false
     description: >-
-      US Social Security Number. Routed to explicit passthrough in
-      transform_config.yaml -- confirmed by the operator, not suppressed
-      by the fail-closed default and not pseudonymised like the pack's
-      other direct identifiers. Retained RAW in the output.
+      US Social Security Number. Pseudonymised in policy.yaml, like the
+      pack's other direct identifiers.
 
   # Claims-shaped fields. The four below
   # are direct identifiers by the same reasoning as first_name/last_name/

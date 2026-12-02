@@ -125,7 +125,7 @@ def test_real_packs_validate_cleanly() -> None:
     benchmarks_path = repo_root / "tests" / "fixtures" / "redaction_benchmarks.json"
     redaction_benchmarks = load_redaction_benchmarks(benchmarks_path)
 
-    for pack in ("insurance", "hr", "healthcare"):
+    for pack in ("insurance", "hr", "healthcare", "india_customer"):
         taxonomy = load_taxonomy(repo_root / "domains" / pack / "taxonomy.yaml")
         policy = load_policy(repo_root / "domains" / pack / "policy.yaml")
         pack_recognizers = load_recognizers(repo_root / "domains" / pack / "recognizers.yaml")
