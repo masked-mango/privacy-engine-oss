@@ -96,6 +96,8 @@ quietly edited.
 - Who receives the output, and what else do they hold that could re-identify people?
 - Who can use the key, and what happens if it leaks?
 - Is every column correctly classified?
+- Have you read each risk check, not only the total? One high check can be
+  [averaged away](../../README.md#what-the-score-does-not-tell-you).
 - Does any direct identifier leave unchanged? (`direct_identifiers_released` in the
   manifest; it is recorded but not scored.)
 - Who approved this policy version, and when is it reviewed?

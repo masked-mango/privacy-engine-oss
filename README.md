@@ -1,5 +1,7 @@
 # Privacy Engine
 
+An open-source, policy-driven privacy engineering tool for tabular data.
+
 Reduce the re-identification risk in a tabular dataset before you share it, and get a
 record of exactly what was done.
 
@@ -8,11 +10,14 @@ it, measures the risk left in the result, and **refuses to write the output if t
 is too high**.
 
 > **Pseudonymised data is not anonymous.** It is still personal data under UK/EU GDPR.
-> This tool helps you reduce and measure risk. It does not make you compliant by itself.
+> This tool helps you reduce and measure risk. It does not make you compliant with GDPR,
+> India's DPDP Act or any other law.
 
 | I want to | Go to |
 |---|---|
 | Try it | [Install](#install), then [First run](#first-run-five-minutes) |
+| Know what the score and gate mean | [The risk gate](#the-risk-gate) |
+| Run it safely | [Security considerations](#security-considerations) |
 | Use my own data | [Tutorial](#tutorial-describe-your-own-data) |
 | Understand the terms | [Concepts](#concepts) |
 | Run it as a service | [Other ways to run it](#other-ways-to-run-it) |
@@ -27,8 +32,8 @@ flowchart TD
     C --> D[Suppress rare rows]
     D --> E[Measure risk]
     E --> F{Risk gate}
-    F -->|low or medium| G[Data + manifest]
-    F -->|high or critical| H[Manifest only]
+    F -->|approved| G[Data + manifest]
+    F -->|held or blocked| H[Manifest only]
 ```
 
 | You provide | What it says |
@@ -104,11 +109,34 @@ validation: composite_score=0.0531 risk_level=low gate_decision=approve
 column, which rule matched and what was done; which rows and columns were removed; each
 risk check's score; and the gate decision. Counts and names, not values.
 
-| Exit code | Meaning |
-|---|---|
-| `0` | Approved. Data and manifest written. |
-| `2` | Held or blocked. Manifest only. |
-| `1` | Error. |
+## The risk gate
+
+| Result | Data file | Manifest | Exit code |
+|---|---|---|---|
+| `low` | Written | Written | `0` |
+| `medium` | Written, recorded as `medium` | Written | `0` |
+| `high` | Held | Written | `2` |
+| `high` with `--force` | Written, override recorded | Written | `0` |
+| `critical`, or a check could not run | Blocked | Written | `2` |
+| Any error, including `--force` on a blocked run | Not written | Not written | `1` |
+
+`--force` also needs `--force-reason` and the `PRIVACY_ENGINE_OPERATOR` environment
+variable, naming who is overriding. It cannot override a block.
+
+### What the score does not tell you
+
+The score is an indicator, **not a probability**: 0.05 does not mean a 5% chance of
+re-identification. A low score does not make a dataset safe against every attack.
+
+- **One bad check can be averaged away.** The total is a weighted average. With the
+  tutorial's weights, one person who is unique among 200 gives `prosecutor_risk` 1.0 but
+  a total of only 0.20: `low`, and written. **Read the individual checks, not just the
+  total.**
+- **`suppress_rare` removes small groups**, but only across the rules you list in
+  `quasi_id_rules`. List every quasi-identifier you release.
+- **Only columns classified as quasi-identifiers are measured.** If a column is
+  misclassified, or no quasi-identifier reaches the output, a score of 0 can mean nothing
+  was measured.
 
 ## Tutorial: describe your own data
 
@@ -294,6 +322,10 @@ These are example choices, **not** a statement of what the DPDP Act or any other
 requires. The output is pseudonymised, not anonymous. The Docker image does not include
 this pack.
 
+The columns in that table are handled **by column name**, not by finding values: the
+name column is tokenised because the taxonomy lists it, not because anything recognised a
+name. Free-text redaction is a separate, detection-based path.
+
 **Notes columns are removed.** The pack has free-text patterns for Aadhaar, PAN and mobile
 numbers, but the English language model misses too many Indian names to redact safely.
 Fully removed from a synthetic test set of 96 sentences (threshold 0.4):
@@ -306,7 +338,9 @@ Fully removed from a synthetic test set of 96 sentences (threshold 0.4):
 | Email | 12 of 12 |
 | Names | 70 of 84 |
 
-These are template sentences, so expect worse on real notes.
+These figures are for free-text detection only, on template sentences. They are not a
+recall guarantee, so expect worse on real notes, and never rely on name detection as the
+only protection.
 
 See [using this in a DPDP programme](docs/guides/dpdp.md) for what the tool helps with and
 what remains your organisation's job.
@@ -355,13 +389,8 @@ Quasi-identifier columns that survive into the output are grouped, and:
 | `journalist_risk` | Same question against a wider population (needs `population_size`) |
 | `l_diversity` | Do groups share one sensitive value? (needs `l`) |
 
-Each scores from 0 (no measured risk) to 1. The weighted total picks the risk level:
-
-| Level | Data written? |
-|---|---|
-| low, medium | Yes (medium is flagged) |
-| high | No, unless overridden with `--force`, a reason and a named operator |
-| critical | No. It cannot be overridden |
+Each scores from 0 to 1. The weighted total picks the level: see
+[the risk gate](#the-risk-gate) for what each level does and what the score cannot tell you.
 
 **Next:** the [policy authoring guide](docs/guides/policy_authoring.md) covers every
 setting and explains each validation error.
@@ -410,6 +439,35 @@ The API has no TLS of its own; put it behind something that does.
 | Operations | [Runbook](docs/RUNBOOK.md) |
 | Every setting and environment variable | [Reference: configure](docs/reference.md#configure) |
 
+## Security considerations
+
+### Tokens can be linked
+
+`pseudonymise` gives the same token for the same value and key (ignoring case and
+surrounding spaces), across runs, files and columns. That keeps joins working, and also:
+
+- Anyone holding several outputs made with one key can connect a person's records.
+- Anyone holding the key can test guesses, such as every likely phone number.
+- Use a different key value for each pack, environment and recipient. The variable is
+  named per pack, but nothing stops you reusing one value.
+
+**There is no rotation for this key.** If you change it, every token changes: new output
+no longer joins to old, and old files keep their old tokens. The manifest records the
+variable name, not which key value was used (`key_version` is always `v1`), so keep your
+own record. The `rotate-subject-key` command applies only to the optional
+`reversible_encrypt` action.
+
+### Protect what surrounds the data
+
+- Keep keys in a secret manager. Never commit them.
+- Restrict access to input files, output files, audit logs and API job folders.
+- Treat manifests as sensitive. They hold no row values, but show column names, rules,
+  counts, file paths and any override reason. Do not type personal data into
+  `--force-reason`.
+- The API and dashboard have no TLS. Put them behind a proxy that provides it, and do not
+  expose either publicly without authentication.
+- The engine does not encrypt input or output files.
+
 ## Troubleshooting
 
 | You see | Do this |
@@ -435,6 +493,8 @@ The API has no TLS of its own; put it behind something that does.
 
 ## Contributing
 
+A good first contribution is a new [domain pack](#tutorial-describe-your-own-data): YAML
+and synthetic data, no engine code.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks and the rules a change must keep.
 Report security problems as described in [SECURITY.md](SECURITY.md). Design decisions are
 recorded in [docs/adr](docs/adr).
