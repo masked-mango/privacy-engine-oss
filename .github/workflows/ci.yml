@@ -21,7 +21,9 @@ on:
 
 jobs:
   lint-typecheck-test:
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: Python 3.12.7 (below) has no prebuilt
+    # download for Ubuntu 26.04, which ubuntu-latest now resolves to.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
