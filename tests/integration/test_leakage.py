@@ -1,8 +1,12 @@
 """The RELEASE GUARANTEE scan (post-write) -- CLAUDE.md section 11, and
 PHASE_4_PLAN.md section 7/decision 3's naming for it: run the pipeline
-over the golden dataset, then grep the captured logs, the manifest, and
-the output file's raw bytes for every planted raw value. Any hit fails
-the build. Added in Phase 1, expected to stay green forever.
+over the golden dataset, then search the captured logs, the manifest, and
+every decoded cell of the output for every planted raw value. Any hit
+fails the build. Added in Phase 1, expected to stay green forever.
+
+The output is decoded before it is searched. Searching the bytes of a
+compressed Parquet file misses almost every value, so such a scan passes
+while data leaks.
 
 Distinct from tests/integration/test_redaction_quality.py's REDACTION-
 QUALITY scan (pre-gate) -- see that file's module docstring for the full
@@ -21,7 +25,9 @@ would be a false-positive generator, not a real leakage test.
 
 from __future__ import annotations
 
+import json
 import os
+import sys
 from pathlib import Path
 
 import polars as pl
@@ -33,6 +39,17 @@ from privacy_engine.cli import app
 REPO_ROOT = Path(__file__).resolve().parents[2]
 FIXTURES_DIR = REPO_ROOT / "tests" / "fixtures"
 DOMAINS_ROOT = REPO_ROOT / "domains"
+
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+import generate_golden_dataset as generator  # noqa: E402
+
+# A note template with no placeholder holds nothing to redact, so it is meant
+# to come through unchanged. Read from the generator so the two cannot drift.
+_NOTES_WITH_NOTHING_TO_REDACT = frozenset(
+    template
+    for template in generator._ADJUSTER_NOTE_TEMPLATES + generator._HR_NOTE_TEMPLATES
+    if "{" not in template
+)
 
 TEST_KEY = "test-key-not-a-secret"
 
@@ -89,14 +106,34 @@ tests/unit/test_models.py Record-repr property test."""
 
 
 def _planted_raw_values(domain_pack: str, golden_csv: Path) -> list[str]:
-    df = pl.read_csv(golden_csv)
+    # Every column as text, so values are searched for exactly as supplied.
+    df = pl.read_csv(golden_csv, infer_schema_length=0)
     values: list[str] = []
     for column in _CHECKED_COLUMNS_BY_PACK[domain_pack]:
         for v in df[column].drop_nulls().unique().to_list():
             text = str(v)
-            if len(text) >= _MIN_CHECKED_VALUE_LENGTH:
+            if len(text) >= _MIN_CHECKED_VALUE_LENGTH and text not in _NOTES_WITH_NOTHING_TO_REDACT:
                 values.append(text)
     return values
+
+
+def _released_text(output_path: Path) -> str:
+    """Column names and every decoded cell of a released Parquet file."""
+    released = pl.read_parquet(output_path)
+    cells = [str(v) for series in released for v in series.drop_nulls().to_list()]
+    return "\n".join(released.columns + cells)
+
+
+def test_the_scan_can_see_a_value_inside_compressed_parquet(tmp_path: Path) -> None:
+    """Guards the scan itself: if it cannot find a value that is certainly
+    there, a pass from it means nothing."""
+    planted = [f"planted.person{i:04d}@example.invalid" for i in range(600)]
+    path = tmp_path / "leaky.parquet"
+    pl.DataFrame({"Email": planted}).write_parquet(path, compression="snappy")
+
+    text = _released_text(path)
+
+    assert all(value in text for value in planted)
 
 
 @pytest.mark.parametrize(
@@ -145,19 +182,19 @@ def test_release_guarantee_scan_no_planted_raw_value_leaks_into_output_manifest_
 
     captured_logs = result.output
     manifest_text = manifest_path.read_text()
-    output_bytes = output_path.read_bytes() if output_path.exists() else b""
+    output_text = _released_text(output_path)
+    assert json.loads(manifest_text)["run_id"] in captured_logs, "logs were not captured"
 
     planted_values = _planted_raw_values(domain_pack, golden_csv)
     assert planted_values, "sanity check: the golden dataset must actually have planted values"
 
     leaks: list[str] = []
     for value in planted_values:
-        value_bytes = value.encode("utf-8")
         if value in captured_logs:
             leaks.append(f"logs: {value!r}")
         if value in manifest_text:
             leaks.append(f"manifest: {value!r}")
-        if value_bytes in output_bytes:
+        if value in output_text:
             leaks.append(f"output file: {value!r}")
 
     assert not leaks, "planted raw value(s) leaked:\n" + "\n".join(leaks)
