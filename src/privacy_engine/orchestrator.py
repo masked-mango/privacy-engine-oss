@@ -94,9 +94,9 @@ consults at startup."""
 _UNKNOWN_DTYPE_RESOLVED_BY = "unknown_dtype_guard"
 """Not a real policy/resolver.py provenance string -- the UNKNOWN-dtype
 defensive guard (step 4 below) never calls resolve_action() at all, so
-this is a placeholder. It never reaches ColumnOutcome: that action is
+this is a placeholder. It never reaches ColumnOutcome (that action is
 always suppress_column, and suppress_column'd fields are skipped before
-ColumnOutcome is built."""
+ColumnOutcome is built); it appears in columns_suppressed_reasons."""
 
 # Actions whose output column is always a string, regardless of the input
 # column's original dtype. "passthrough" is deliberately absent -- it
@@ -703,6 +703,14 @@ def _run_pipeline(
         column_renames=column_renames,
         columns=sorted(column_outcomes, key=lambda c: c.field_name),
         columns_suppressed=sorted(suppressed_columns),
+        columns_suppressed_reasons={
+            # For an allowlist drop, resolved_by names the rule that would
+            # otherwise have applied, which is not why the column is gone.
+            name: "output_allowlist"
+            if name in columns_dropped_by_allowlist
+            else resolved_by_map[name]
+            for name in sorted(suppressed_columns)
+        },
         columns_dropped_by_allowlist=sorted(columns_dropped_by_allowlist),
         allowlist_entries_unmatched=allowlist_entries_unmatched,
         suppression=suppression_report,

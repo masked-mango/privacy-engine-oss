@@ -141,6 +141,13 @@ class RunManifest(BaseModel):
     Empty if the pack has no such file, or nothing matched."""
     columns: list[ColumnOutcome]
     columns_suppressed: list[str]
+    columns_suppressed_reasons: dict[str, str] = {}
+    """Why each entry of columns_suppressed was removed: the resolution that
+    won ("rule:<rule_id>" or "category_fallback:<category>", so a column no
+    rule recognised reads "category_fallback:unclassified"),
+    "output_allowlist" if it resolved to another action but is not on the
+    allowlist, or "unknown_dtype_guard" if its type cannot be interpreted.
+    Empty on manifests written before this field existed (docs/adr/0051)."""
     columns_dropped_by_allowlist: list[str] = []
     """A labelled SUBSET of columns_suppressed -- fields that resolved to
     a real action but were dropped anyway because policy.yaml declares an

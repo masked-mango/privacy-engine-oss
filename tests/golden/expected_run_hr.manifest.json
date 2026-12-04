@@ -1,5 +1,5 @@
 {
-  "run_id": "13d6cd9a-ffc6-47ac-86bd-0d5b558174cc",
+  "run_id": "d96d2d94-d909-45a3-af53-1711df570cbb",
   "pipeline_version": "5",
   "domain_pack": "hr",
   "domain_pack_version": 1,
@@ -100,6 +100,9 @@
   "columns_suppressed": [
     "department"
   ],
+  "columns_suppressed_reasons": {
+    "department": "rule:department_exact"
+  },
   "columns_dropped_by_allowlist": [],
   "allowlist_entries_unmatched": [],
   "suppression": {
@@ -195,6 +198,6 @@
   ],
   "reversible_tokens_released": [],
   "subject_key_naming_key_identifier": null,
-  "started_at": "2026-12-02T11:06:26.107933Z",
-  "finished_at": "2026-12-02T11:06:26.163692Z"
+  "started_at": "2026-12-04T02:33:19.012868Z",
+  "finished_at": "2026-12-04T02:33:19.069149Z"
 }

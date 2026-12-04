@@ -278,7 +278,8 @@ not at all," `docs/adr/0019`): `run_id`, `pipeline_version` (currently `"5"`),
 `categories`/`matched_rules` (plural — a field can carry more than one),
 `resolved_by` (which rule or fallback actually won resolution), `justification` (if
 any), the action and config applied, and quarantine counts. `columns_suppressed`,
-`columns_dropped_by_allowlist` (a labelled subset), `allowlist_entries_unmatched`,
+`columns_suppressed_reasons` (why each was removed, for example
+`category_fallback:unclassified`), `columns_dropped_by_allowlist` (a labelled subset), `allowlist_entries_unmatched`,
 and `suppress_rare_skipped_rules` are recorded separately, never silently.
 
 Phase 3 added: `validation` (per-check detail — status, score, `reason_code`, and, for

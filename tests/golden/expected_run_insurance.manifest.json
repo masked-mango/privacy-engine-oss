@@ -1,5 +1,5 @@
 {
-  "run_id": "b06fc849-1f77-4f82-a310-e3daa07a460b",
+  "run_id": "b1c28d78-adcd-430e-88f0-f897be20059f",
   "pipeline_version": "5",
   "domain_pack": "insurance",
   "domain_pack_version": 1,
@@ -251,6 +251,11 @@
     "internal_flag_x9",
     "occupation"
   ],
+  "columns_suppressed_reasons": {
+    "gender": "rule:gender_exact",
+    "internal_flag_x9": "category_fallback:unclassified",
+    "occupation": "rule:occupation_exact"
+  },
   "columns_dropped_by_allowlist": [],
   "allowlist_entries_unmatched": [],
   "suppression": {
@@ -348,6 +353,6 @@
   ],
   "reversible_tokens_released": [],
   "subject_key_naming_key_identifier": null,
-  "started_at": "2026-12-02T12:00:30.079906Z",
-  "finished_at": "2026-12-02T12:00:31.364842Z"
+  "started_at": "2026-12-04T02:33:17.742115Z",
+  "finished_at": "2026-12-04T02:33:19.011784Z"
 }

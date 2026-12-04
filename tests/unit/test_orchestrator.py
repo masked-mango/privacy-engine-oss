@@ -756,6 +756,7 @@ def test_unknown_dtype_forced_to_suppress_column(
     )
 
     assert "email" in manifest.columns_suppressed
+    assert manifest.columns_suppressed_reasons["email"] == "unknown_dtype_guard"
     assert sink.written_frame is not None
     assert "email" not in sink.written_frame.columns
 
@@ -1341,6 +1342,8 @@ def test_not_allowlisted_field_forced_to_suppress_column_and_tracked(
 
     assert manifest.columns_dropped_by_allowlist == ["dob"]
     assert "dob" in manifest.columns_suppressed
+    # Not the rule that would otherwise have generalised it.
+    assert manifest.columns_suppressed_reasons == {"dob": "output_allowlist"}
     assert set(manifest.columns_dropped_by_allowlist) <= set(manifest.columns_suppressed)
     assert "dob" not in sink.written_frame.columns  # type: ignore[union-attr]
     assert {c.field_name for c in manifest.columns} == {"email", "currency"}

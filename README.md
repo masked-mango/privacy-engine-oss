@@ -103,7 +103,7 @@ validation: composite_score=0.0531 risk_level=low gate_decision=approve
 ```
 
 **4. Read the manifest.** `/tmp/insurance.parquet.manifest.json` records, for every
-column, which rule matched and what was done; which rows and columns were removed; each
+column, which rule matched and what was done; which rows and columns were removed, and why; each
 risk check's score; and the gate decision. Counts and names, not values.
 
 ## The risk gate
